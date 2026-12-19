@@ -542,6 +542,22 @@
       html.previa-amigo-ativa .modal-fundo{top:var(--previa-amigo-altura);height:calc(100dvh - var(--previa-amigo-altura))}
       html.previa-amigo-ativa .onb{min-height:calc(100dvh - var(--previa-amigo-altura))}
       @media (max-width:560px){.previa-amigo-sub{display:none}.previa-amigo-barra{gap:10px;padding-left:10px;padding-right:10px}.previa-amigo-voltar{white-space:normal;text-align:left;line-height:1.15;max-width:48vw;padding:8px 12px 8px 8px}.previa-amigo-titulo{font-size:.95rem}}
+      /* Prévia do começo (18/12): mesma barra e mesmo empurrão
+         da prévia do amigo, para o Joaquim passar pelas
+         perguntas e pelo tutorial como conta nova simulada,
+         separada da conta dele. Só existe na demonstração. */
+      html.previa-inicio-ativa{--previa-amigo-altura:69px}
+      body.previa-inicio-ativa{padding-top:var(--previa-amigo-altura)}
+      html.previa-inicio-ativa .lateral{top:var(--previa-amigo-altura);height:calc(100dvh - var(--previa-amigo-altura))}
+      html.previa-inicio-ativa .topo{top:var(--previa-amigo-altura)}
+      html.previa-inicio-ativa .login-tela,
+      html.previa-inicio-ativa .onb-fundo,
+      html.previa-inicio-ativa .boas-vindas-fundo,
+      html.previa-inicio-ativa .modal-fundo{top:var(--previa-amigo-altura);height:calc(100dvh - var(--previa-amigo-altura))}
+      html.previa-inicio-ativa .onb{min-height:calc(100dvh - var(--previa-amigo-altura))}
+      .previa-inicio-barra .previa-amigo-texto{flex:1}
+      .previa-inicio-barra .voltar{min-height:44px;padding:8px 14px 8px 8px;font-size:.92rem}
+      @media (max-width:560px){.previa-inicio-barra{gap:8px}.previa-inicio-barra .voltar{max-width:34vw;padding:8px;font-size:.85rem}}
       button.item-lista:hover{transform:translateY(-2px);box-shadow:var(--sombra-hover)}
       .item-lista .selo{width:50px;height:50px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--suave);color:var(--roxo-forte)}
       body[data-tema="escuro"] .item-lista .selo{color:#cfe3ee}
@@ -4770,6 +4786,68 @@
       .onb-meta-grade{display:grid;grid-template-columns:1fr 1fr;gap:12px;
         margin-top:12px}
       .onb-meta-grade .onb-opcao{min-height:76px}
+      /* Conta nova: 5 perguntas essenciais + Kitsu + diagnóstico */
+      .inicio-grade{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+      .inicio-grade .onb-opcao{min-height:92px}
+      .inicio-semana{display:flex;gap:4px;margin-top:8px}
+      .inicio-semana i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+        font-style:normal;font-size:.62rem;font-weight:800;background:var(--fundo);
+        border:1.5px solid var(--linha);color:var(--tinta-suave)}
+      .inicio-semana i.ativo{background:#58cc02;border-color:#46a302;color:#fff}
+      .inicio-tempo-barra{display:flex;gap:4px;margin-top:9px}
+      .inicio-tempo-barra i{height:9px;flex:1;border-radius:99px;background:var(--linha)}
+      .inicio-tempo-barra i.ativo{background:#1cb0f6}
+      .inicio-resumo{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 4px}
+      .inicio-resumo span{padding:8px 12px;border-radius:999px;font-weight:800;
+        background:var(--cartao);border:2px solid var(--linha)}
+      .inicio-apresentacao{text-align:center;margin-top:10px}
+      .inicio-apresentacao .onb-mascote-grande{width:170px}
+      .inicio-fala{max-width:520px;margin:14px auto 0;font-size:1.08rem;
+        font-weight:700;line-height:1.55}
+      .plano-prova{margin-top:16px;text-align:left}
+      .plano-prova-topo{display:flex;align-items:center;gap:10px}
+      .plano-prova-topo h3{margin:0;display:flex;align-items:center;gap:8px}
+      .plano-prova-topo h3 svg{width:24px;height:24px;flex:none}
+      .plano-prova-resumo-curto{margin:6px 0 0;line-height:1.45;
+        font-weight:700;color:var(--tinta-suave)}
+      .plano-prova-resumo-curto b{color:var(--tinta)}
+      .plano-prova-seta{margin-left:auto;flex:none;width:44px;height:44px;
+        display:grid;place-items:center;border-radius:14px;
+        background:var(--fundo);border:2px solid var(--linha);
+        color:var(--tinta);cursor:pointer}
+      .plano-prova-seta svg{width:22px;height:22px;
+        transition:transform .18s ease}
+      .plano-prova-seta[aria-expanded="true"] svg{transform:rotate(90deg)}
+      .plano-prova-seta:active{transform:translateY(2px)}
+      .plano-prova-corpo{margin-top:10px}
+      .plano-prova-corpo[hidden]{display:none}
+      .plano-prova p{margin:6px 0;line-height:1.5;font-weight:600;color:var(--tinta-suave)}
+      .plano-prova p b{color:var(--tinta)}
+      .plano-fases{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+      .plano-fase{display:flex;flex-wrap:wrap;gap:4px 8px;
+        align-items:center;padding:8px 11px;max-width:100%;
+        box-sizing:border-box;
+        border-radius:16px;background:var(--fundo);
+        border:1.5px solid var(--linha);font-size:.92rem}
+      .plano-fase svg{width:18px;height:18px;flex:none}
+      .plano-fase.atual{border-color:#58cc02}
+      .plano-fase b{min-width:0;overflow-wrap:break-word}
+      .plano-fase span{color:var(--tinta-suave);font-weight:600;
+        line-height:1.35;min-width:0;overflow-wrap:break-word}
+      .plano-prova p{overflow-wrap:break-word}
+      @media (max-width:520px){
+        /* Data inteira da fase, sem cortar no celular:
+           nome da fase numa linha, período embaixo. */
+        .plano-fase{flex:1 1 100%}
+        .plano-fase span{flex:1 1 100%;padding-left:26px}}
+      .plano-prova-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+      .plano-prova-acoes .btn{flex:1 1 180px}
+      @media (prefers-reduced-motion:reduce){
+        .plano-prova-seta svg{transition:none}
+        .plano-prova-seta:active{transform:none}}
+      @media (max-width:520px){.inicio-grade{grid-template-columns:1fr 1fr}
+        .inicio-grade .onb-opcao{padding:12px;gap:10px;min-height:104px}
+        .inicio-grade .onb-opcao .selo{display:none}}
       .onb-resumo-nota{margin:16px auto 0;max-width:520px;
         color:var(--tinta-suave);font-weight:600;line-height:1.5}
       /* Ajudas ligadas pela resposta "o que mais te trava" e pela
@@ -5482,7 +5560,7 @@
         color:#fff;box-shadow:0 4px 0 #357a02,0 14px 28px rgba(21,101,52,.4)}
       .login-btn-email:active{transform:translateY(3px);
         box-shadow:0 1px 0 #357a02,0 8px 18px rgba(21,101,52,.35)}
-      /* "Sou novo": borda arco-íris se movendo em volta do botão */
+      /* "Criar conta": borda arco-íris se movendo em volta do botão */
       .login-btn-novo{background:#17102e;color:#fff;overflow:hidden;isolation:isolate;
         box-shadow:0 4px 0 rgba(2,6,23,.6),0 0 24px rgba(168,85,247,.4)}
       .login-btn-novo::before{content:"";position:absolute;inset:-160%;z-index:0;
@@ -5521,7 +5599,7 @@
       
       
       
-      /* Arco-íris se movendo em volta do "Sou novo", sobre o da foto */
+      /* Arco-íris se movendo em volta do "Criar conta", sobre o da foto */
       
       @property --arco-angulo{syntax:"<angle>";initial-value:0deg;inherits:false}
       @keyframes arcoIrisFoto{to{--arco-angulo:360deg}}
@@ -5557,8 +5635,12 @@
       .otp input{border-color:rgba(216,180,254,.4)}
       .otp-demo{background:rgba(255,255,255,.08);
         border-color:rgba(216,180,254,.45)}
-      .login-tela button:focus-visible,.onb button:focus-visible{
+      .login-tela button:focus-visible{
+        outline:3px solid #1cb0f6;outline-offset:3px}
+      .onb button:focus-visible{
         outline:3px solid #facc15;outline-offset:3px}
+      .login-tela button:focus:not(:focus-visible){
+        outline:none}
 
       /* Onboarding no mesmo cartão e no mesmo fundo da entrada */
       .onb-fundo{background:transparent}
@@ -5678,7 +5760,7 @@
       .login-tela .login-btn-email[style]{
         background:linear-gradient(180deg,#9d5cff,#7c3aed)!important;
         border:none!important;color:#fff!important}
-      /* "Sou novo": escuro/transparente, arco-íris girando em volta */
+      /* "Criar conta": escuro/transparente, arco-íris girando em volta */
       .login-inicio .login-btn-novo{margin-bottom:0}
       .login-btn-novo::after{inset:2.5px;border-radius:999px;
         background:linear-gradient(180deg,rgba(43,20,80,.92),rgba(26,11,52,.94))}
@@ -5815,7 +5897,7 @@
       .login-tela .login-btn-email[style]{
         background:linear-gradient(180deg,#6ee70a,#46a302)!important;
         border:none!important;color:#fff!important}
-      /* "Sou novo": escuro, arco-íris girando em volta (como aprovado) */
+      /* "Criar conta": escuro, arco-íris girando em volta (como aprovado) */
       .hue-login .login-btn-novo{background:#141c38;color:#fff;margin-bottom:0}
       .hue-login .login-btn-novo::after{inset:2.5px;border-radius:999px;
         background:linear-gradient(180deg,#1b1745,#0d1230)}
@@ -10146,11 +10228,9 @@
         border-color:transparent;box-shadow:none}
       body[data-tema] .nav-inferior button.ativo{
         border-color:transparent;box-shadow:none}
-      /* O mesmo anel roxo aparecia no foco de qualquer botão
-         principal (ex.: "Continuar com Google", focado ao abrir):
-         no escuro o outline #a78bfa vencia até o amarelo do
-         login. Foco do teclado continua visível, agora azul no
-         aplicativo e amarelo no login/perguntas — sem roxo. */
+      /* Foco só de teclado, em azul da paleta: o login não
+         nasce com botão focado nem borda amarela ao abrir, e
+         toque/clique não deixa anel. Tab mostra o foco. */
       body[data-tema] button:focus-visible,
       body[data-tema] a:focus-visible,
       body[data-tema] input:focus-visible,
@@ -10158,9 +10238,12 @@
       body[data-tema] select:focus-visible,
       body[data-tema] summary:focus-visible{
         outline:3px solid #1cb0f6;outline-offset:2px}
-      body[data-tema] .login-tela button:focus-visible,
+      body[data-tema] .login-tela button:focus-visible{
+        outline:3px solid #1cb0f6;outline-offset:3px}
       body[data-tema] .onb button:focus-visible{
         outline:3px solid #facc15;outline-offset:3px}
+      body[data-tema] .login-tela button:focus:not(:focus-visible){
+        outline:none}
 
       /* Card principal sem luz no canto (pedido 16/12): o
          degradê roxo e o pulso dele saíram por completo,
@@ -10862,7 +10945,7 @@
         --duo-face:#1a2947;--duo-base:#0d1730;--duo-texto:#d8b4fe;
         --duo-borda:#5b21b6}
       /* Login no mesmo componente, sem perder a cara aprovada:
-         Google fantasma claro, e-mail verde ação, "Sou novo"
+         Google fantasma claro, e-mail verde ação, "Criar conta"
          escuro com o arco-íris em volta, pular/voltar fantasma. */
       body[data-tema][data-tela] .login-btn-google{
         --duo-face:#fff;--duo-base:#c7cbd6;--duo-texto:#17103a;
@@ -11672,7 +11755,7 @@
       body[data-tema][data-tela] .login-captura .login-btn-novo{
         --duo-face:#2e1065;--duo-base:#1b0640;--duo-texto:#fff;
         --duo-borda:#3b1478}
-      /* "Sou novo" roxo escuro também na primeira abertura, antes
+      /* "Criar conta" roxo escuro também na primeira abertura, antes
          de qualquer tela marcar data-tela no body: sem isto a
          regra acima não vale e o botão cai no fundo neutro
          verde-acinzentado da correção de 16/12. Mesma face,
@@ -11691,6 +11774,26 @@
         line-height:1.5}
       .login-captura .login-nota svg{width:22px;height:22px;flex:none;
         margin-top:1px;color:#a5b4fc}
+      .login-demo-joaquim{display:block;margin:14px auto 0;
+        min-height:44px;padding:10px 14px;border:0;background:transparent;
+        color:#cbd5e1;font-family:var(--leitura);font-size:.92rem;
+        font-weight:700;text-decoration:underline;
+        text-underline-offset:4px;cursor:pointer}
+      .login-demo-joaquim:hover{color:#fff}
+      /* Porta da prévia do começo, só na demonstração do
+         Joaquim: visível e rotulada, sem fingir ser entrada
+         de usuário. Tracejado = caminho de teste dele. */
+      .login-previa-inicio{display:block;width:100%;margin:18px 0 0;
+        min-height:56px;padding:12px 16px;border-radius:16px;
+        border:1.5px dashed #a78bfa;background:rgba(124,58,237,.22);
+        color:#fff;font-family:var(--leitura);text-align:left;
+        cursor:pointer}
+      .login-previa-inicio span{display:block;font-size:1rem;
+        font-weight:800;line-height:1.25}
+      .login-previa-inicio small{display:block;margin-top:3px;
+        font-size:.88rem;font-weight:600;line-height:1.4;
+        color:#ddd6fe}
+      .login-previa-inicio:hover{background:rgba(124,58,237,.34)}
       @media (max-width:1080px) and (min-width:901px){
         .login-captura .login-apresentacao{padding-right:36px}
         .login-captura .login-acoes{padding-left:36px}
@@ -11791,6 +11894,42 @@
       @media (max-width:520px){
         .login-captura .login-frase{line-height:1.27}
         .login-captura .login-sub{line-height:1.5}}
+
+      /* Login no celular (18/12): apresentação compacta para
+         Google, e-mail e Criar conta caberem na primeira
+         tela, sem rolar. A frase-promessa repetia o subtítulo
+         e só existe na demonstração; no celular ela sai e o
+         resto encolhe um pouco, sem mudar o computador. */
+      @media (max-width:520px){
+        body[data-tema] .login-tela:has(.login-captura){
+          padding-top:12px}
+        .login-captura .login-robo{padding-bottom:4px}
+        .login-captura .login-robo .mascote-login{
+          width:min(96px,30vw)}
+        .login-captura .login-riscos{left:-34px;
+          width:30px;height:30px}
+        .login-captura .login-frase{font-size:1.66rem;
+          line-height:1.18;margin-top:8px}
+        .login-captura .login-sub{font-size:.95rem;
+          line-height:1.4;margin-top:10px}
+        .login-captura .login-promessa{display:none}
+        .login-captura .login-beneficios{margin-top:14px}
+        .login-captura .login-beneficio-icone{width:40px;
+          height:40px;border-radius:12px}
+        .login-captura .login-beneficios svg{width:22px;
+          height:22px}
+        .login-captura .login-beneficios li{font-size:.8rem;
+          gap:6px}
+        .login-captura .login-acoes{margin-top:18px}
+        .login-captura .login-acoes-titulo{font-size:1.55rem;
+          line-height:1.15}
+        .login-captura .login-acoes-sub{font-size:.95rem;
+          margin:8px auto 14px}
+        .login-captura .login-btn{min-height:54px;
+          margin-bottom:10px}
+        .login-captura .login-previa-inicio{margin-top:12px;
+          padding:10px 14px}
+        .login-captura .login-nota{margin-top:14px}}
 
       /* 3) Mascote do login estático: sem flutuar, sem sombra
          pulsando e sem animação de entrada no bloco dele. */
@@ -14403,6 +14542,15 @@
        tela e editor do Joaquim. Link externo com ?usuario=1
        continua abrindo limpo direto, como antes. */
     var PREVIA_AMIGO=false;
+    /* Prévia do começo (18/12): o Joaquim entra como conta
+       nova simulada ("joaquim-previa-inicio", chaves próprias)
+       para ver perguntas, fala do Kitsu, diagnóstico, resumo
+       da grade, tutorial e tela inicial, sem login real e sem
+       tocar na conta, no progresso nem no editor dele. Só na
+       demonstração: no modo usuário/amigo e no link de teste
+       este caminho não nasce. Reiniciável pela barra do topo. */
+    var PREVIA_INICIO=false;
+    var previaInicioVolta=null;
     var TITULO_ANTES_PREVIA=document.title;
     function fraseAmigo(comDemo,limpa){
       return MODO_AMIGO?limpa:comDemo;
@@ -15679,11 +15827,12 @@
          No exemplo da demonstração nasce tudo feito, para não
          empurrar pergunta em quem já tem progresso. */
       descoberta:{diagnosticoFeito:true,nivel:{},
-        perguntas:{prova:true,tempo:true,qtd:true},adiarAte:""},
+        perguntas:{prova:true,tempo:true,qtd:true},adiarAte:"",
+        diagnostico:{qids:[],respostas:[]}},
       ultimoEstudoMateria:{"Informática":(function(){var d=new Date();d.setDate(d.getDate()-9);return chaveData(d);})()},
       vocab:[{palavra:"vedado",significado:"proibido"},{palavra:"salvo",significado:"exceto; com exceção de"},{palavra:"prescinde",significado:"dispensa; não precisa de"}],
       sessao:null,passoDia:null,periodo:"semana",
-      onboarding:{feito:false,materia:null,pendenteMateria:false,provaTipo:"",provaData:"",trava:"",cebraspe:"",formatoVisto:false,ajudaVistas:0,tutorialVisto:false},
+      onboarding:{feito:false,materia:null,pendenteMateria:false,provaTipo:"",provaData:"",trava:"",cebraspe:"",formatoVisto:false,ajudaVistas:0,tutorialVisto:false,concursoId:"",diasSemana:0,questoesDia:0,tempoDiaMin:0,experiencia:"",provaHorizonteMeses:0,inicioPasso:0,inicioPendente:false,tutorialAposInicio:false,gradeOcultaInicial:false},
       teoriaTela:{subtemaId:null,cartao:0,escolha:false},
       revisaoMateria:null,revisaoAssunto:null,revisaoArea:"erros",buscaMateria:"",filtroPeso:"todas",mostrarTodasMaterias:false,
       simuladoTela:"escolha",simAberta:null,feitas:[],destinoAposCancelar:null,
@@ -16576,17 +16725,17 @@
          (de antes desta lista) entra sem essas respostas e
          sem voltar para as perguntas: feito continua feito. */
       var provaTipoOnb=onboardingBruto&&
-        ["data","edital-sem-data","sem-edital"].indexOf(onboardingBruto.provaTipo)>=0?
+        ["data","horizonte","edital-sem-data","sem-edital"].indexOf(onboardingBruto.provaTipo)>=0?
         onboardingBruto.provaTipo:"";
       var provaDataOnb=onboardingBruto?
         dataProvaValida(onboardingBruto.provaData):"";
-      if(provaTipoOnb==="data"&&!provaDataOnb)provaTipoOnb="";
+      if((provaTipoOnb==="data"||provaTipoOnb==="horizonte")&&!provaDataOnb)provaTipoOnb="";
       var onboarding=onboardingBruto?{
         feito:onboardingBruto.feito===true,
         materia:materiaOnb?materiaOnb.nome:null,
         pendenteMateria:onboardingBruto.pendenteMateria===true&&!!materiaOnb,
         provaTipo:provaTipoOnb,
-        provaData:provaTipoOnb==="data"?provaDataOnb:"",
+        provaData:(provaTipoOnb==="data"||provaTipoOnb==="horizonte")?provaDataOnb:"",
         trava:["palavras","enunciado","conteudo","constancia","nao-sei"]
           .indexOf(onboardingBruto.trava)>=0?onboardingBruto.trava:"",
         cebraspe:["ja-fiz","nunca-fiz"].indexOf(onboardingBruto.cebraspe)>=0?
@@ -16594,10 +16743,41 @@
         formatoVisto:onboardingBruto.formatoVisto===true,
         ajudaVistas:numLimpo(onboardingBruto.ajudaVistas,1000)||0,
         tutorialVisto:onboardingBruto.tutorialVisto===true||
-          (onboardingBruto.tutorialVisto===undefined&&onboardingBruto.feito===true)
+          (onboardingBruto.tutorialVisto===undefined&&onboardingBruto.feito===true),
+        concursoId:CATALOGO_CONCURSOS.some(function(c){
+          return c.ativo&&!c.teste&&c.id===onboardingBruto.concursoId;})?
+          onboardingBruto.concursoId:"",
+        diasSemana:[1,2,3,4,5,6,7].indexOf(onboardingBruto.diasSemana)>=0?
+          onboardingBruto.diasSemana:0,
+        questoesDia:[10,20,40,60,80,120,160].indexOf(onboardingBruto.questoesDia)>=0?
+          onboardingBruto.questoesDia:0,
+        tempoDiaMin:[30,60,120,180,240,360,480].indexOf(onboardingBruto.tempoDiaMin)>=0?
+          onboardingBruto.tempoDiaMin:0,
+        experiencia:["nunca","pouco","meses"].indexOf(onboardingBruto.experiencia)>=0?
+          onboardingBruto.experiencia:"",
+        provaHorizonteMeses:[1,3,6,9].indexOf(onboardingBruto.provaHorizonteMeses)>=0?
+          onboardingBruto.provaHorizonteMeses:0,
+        inicioPasso:Math.max(0,Math.min(6,
+          numLimpo(onboardingBruto.inicioPasso,6)||0)),
+        /* Conta nova (sem progresso e sem plano feito) passa
+           pelas 3 perguntas + diagnóstico. Quem já tem
+           progresso/plano configurado nunca repete. */
+        inicioPendente:onboardingBruto.feito!==true&&
+          (onboardingBruto.inicioPendente===true||
+           (onboardingBruto.inicioPendente===undefined&&
+            !(stats&&stats.total&&stats.total.respondidas>0)&&
+            !sanitizarGrade(dados.grade))),
+        tutorialAposInicio:onboardingBruto.tutorialAposInicio===true,
+        /* Card da grade na inicial é só do começo: quem já
+           tinha configurado antes desta opção não ganha o
+           texto de volta; a grade mora em Progresso. */
+        gradeOcultaInicial:onboardingBruto.gradeOcultaInicial===true||
+          (onboardingBruto.gradeOcultaInicial===undefined&&
+           onboardingBruto.feito===true)
       }:{feito:true,materia:null,pendenteMateria:false,provaTipo:"",
         provaData:"",trava:"",cebraspe:"",formatoVisto:false,ajudaVistas:0,
-        tutorialVisto:true};
+        tutorialVisto:true,concursoId:"",diasSemana:0,questoesDia:0,tempoDiaMin:0,experiencia:"",provaHorizonteMeses:0,
+        inicioPasso:0,inicioPendente:false,tutorialAposInicio:false,gradeOcultaInicial:true};
       /* Concurso, cargo e banca vêm do registro do catálogo,
          nunca cravados: outro concursoId mostra os dados dele.
          Id desconhecido ou inativo não troca em silêncio: fica
@@ -16752,7 +16932,17 @@
           cebraspe:estado.onboarding.cebraspe||"",
           formatoVisto:!!estado.onboarding.formatoVisto,
           ajudaVistas:estado.onboarding.ajudaVistas||0,
-          tutorialVisto:!!estado.onboarding.tutorialVisto},
+          tutorialVisto:!!estado.onboarding.tutorialVisto,
+          concursoId:estado.onboarding.concursoId||"",
+          diasSemana:estado.onboarding.diasSemana||0,
+          questoesDia:estado.onboarding.questoesDia||0,
+          tempoDiaMin:estado.onboarding.tempoDiaMin||0,
+          experiencia:estado.onboarding.experiencia||"",
+          provaHorizonteMeses:estado.onboarding.provaHorizonteMeses||0,
+          inicioPasso:estado.onboarding.inicioPasso||0,
+          inicioPendente:!!estado.onboarding.inicioPendente,
+          tutorialAposInicio:!!estado.onboarding.tutorialAposInicio,
+          gradeOcultaInicial:!!estado.onboarding.gradeOcultaInicial},
         materias:MATERIAS.map(function(m){
           return {nome:m.nome,questoes:m.questoes,acertosN:m.acertosN,progresso:m.progresso};
         })
@@ -16982,8 +17172,9 @@
           aplicarDados(limpo);
           ultimoSnapshot=snapshotAtual();
           /* Progresso/plano salvo sem marca de entrada (ex.:
-             backup trazido de outro navegador): entra direto
-             onde estava, sem login por cima e sem apagar nada.
+             backup trazido de outro navegador): a marca de
+             entrada volta, sem apagar nada. Na versão do usuário,
+             entradaContaLiberada ainda exige conta real logada.
              Primeira vez de verdade não tem estado salvo, então
              cai no login. Quem saiu de propósito tem marca "0"
              e continua vendo o login. */
@@ -17021,8 +17212,8 @@
     /* ===== Etapa 5: login real + progresso na nuvem =====
        Mesmo Firebase do site real (projeto trilha-do-aprovado),
        mesmo documento users/{uid}/progress/inss e mesma mescla
-       sem perda. O progresso deste aparelho continua valendo
-       sem login e sem internet; ao entrar, aparelho e nuvem se
+       sem perda. Depois de entrar, o progresso deste aparelho
+       continua valendo sem internet; ao entrar, aparelho e nuvem se
        juntam (maior XP/contadores, união de questões feitas
        por código, caderno, palavras e histórico com teto) e
        depois cada mudança sincroniza com espera curta.
@@ -17032,11 +17223,13 @@
        em linguagem simples, o estudo local continua e nada
        finge que sincronizou.
        Contas separadas neste aparelho: "joaquim-exemplo"
-       (demonstração), "amigo" (local, limpa), "teste-automatico"
-       (fiscal, só em memória) e "real:<uid>" para cada conta
-       de verdade. A conta local do amigo nunca mistura com a
-       conta real, e os números de exemplo nunca sobem para a
-       nuvem. O formato antigo do site real (completed por
+       (demonstração), "amigo" (progresso local antigo, sem
+       conta), "teste-automatico" (fiscal, só em memória) e
+       "real:<uid>" para cada conta de verdade. Estudar na
+       versão do usuário exige conta: o progresso local antigo
+       não libera a entrada, não é apagado e se junta à conta
+       ao entrar/criar, uma vez só. Os números de exemplo
+       nunca sobem para a nuvem. O formato antigo do site real (completed por
        posição, lições, redações) fica guardado inteiro na
        reserva nuvemReal e volta para a nuvem como estava:
        migrar para código de questão não apaga o formato
@@ -17079,6 +17272,19 @@
       return typeof CONTA_EXEMPLO==="string"&&
         CONTA_EXEMPLO.indexOf("real:")===0;
     }
+    /* Porta de entrada: na versão do usuário/amigo, só conta
+       real já logada neste aparelho entra direto. Marca antiga
+       de "Começar agora" na conta local não libera estudar
+       deslogado. No cartão do Joaquim, a demonstração continua
+       acessível para editor/fiscal; no fiscal, a conta de
+       teste simulada em memória segue o mesmo caminho. */
+    function entradaContaLiberada(){
+      if(PREVIA_INICIO)return !!contaEntrada;
+      if(window.__testeAutomatico)return !!contaEntrada;
+      if(MODO_AMIGO||PREVIA_AMIGO)
+        return !!contaEntrada&&contaRealAtiva();
+      return !!contaEntrada;
+    }
     function contaBaseLocal(){
       return MODO_AMIGO?"amigo":"joaquim-exemplo";
     }
@@ -17086,21 +17292,30 @@
       return valor==null?valor:JSON.parse(JSON.stringify(valor));
     }
     function textoNotaLogin(){
+      if(PREVIA_INICIO)
+        return "Você está na prévia do Joaquim, com uma conta "+
+          "nova simulada e separada. O login real fica desligado "+
+          "aqui para não misturar contas; para sair, toque em "+
+          "Voltar para minha conta, na barra do topo.";
       if(PREVIA_AMIGO)
         return "Você está vendo como o amigo vê: nesta prévia o "+
           "login real fica desligado para não misturar contas. "+
           "No link do amigo, ele funciona de verdade.";
       if(hostLiberadoLogin())
-        return "Entre com Google ou link no e-mail, sem senha. "+
-          "Seu progresso fica na sua conta e neste aparelho, e "+
-          "volta em outro aparelho ao entrar.";
-      return "Neste endereço de demonstração, o servidor ainda "+
-        "não libera o login real. Você pode estudar agora neste "+
-        "aparelho; no endereço oficial do aplicativo, o login "+
-        "com Google ou e-mail funciona e o progresso vai para "+
-        "a nuvem.";
+        return "Sua conta guarda seu progresso em qualquer aparelho. "+
+          "Se entrar por e-mail, o link chega na sua caixa de "+
+          "entrada — se não achar, olhe o spam ou lixo eletrônico.";
+      return "Sua conta guarda seu progresso em qualquer aparelho. "+
+        "Neste endereço de demonstração, o servidor ainda não "+
+        "libera o login real; no endereço oficial ele funciona. "+
+        "Se entrar por e-mail, o link chega na caixa de entrada — "+
+        "se não achar, olhe o spam ou lixo eletrônico.";
     }
     function textoSync(){
+      if(PREVIA_INICIO)
+        return "Prévia do Joaquim: salvo só nesta conta "+
+          "simulada, neste aparelho. Nada vai para a nuvem "+
+          "nem mexe na sua conta.";
       if(syncEstado==="nuvem")
         return "Salvo na nuvem"+(syncUltimaHora?
           " às "+syncUltimaHora.toLocaleTimeString("pt-BR",
@@ -17116,11 +17331,14 @@
         return syncDetalhe||("Não consegui sincronizar agora. "+
           "Seu progresso continua salvo neste aparelho e tento "+
           "de novo na próxima mudança.");
-      return usuarioReal?
-        "Salvo neste aparelho. A sincronização com a nuvem "+
-          "acontece ao entrar e a cada mudança.":
-        "Salvo neste aparelho. Sem login, o progresso não vai "+
-          "para a nuvem.";
+      if(usuarioReal)
+        return "Salvo neste aparelho. A sincronização com a nuvem "+
+          "acontece ao entrar e a cada mudança.";
+      return MODO_AMIGO?
+        "Entre na sua conta para sincronizar o progresso "+
+          "com a nuvem.":
+        "Salvo neste aparelho, na demonstração. O progresso "+
+          "não vai para a nuvem sem login real.";
     }
     function definirSync(estadoSync,detalhe){
       syncEstado=estadoSync;syncDetalhe=detalhe||"";
@@ -17137,6 +17355,9 @@
       if(quemEl)quemEl.textContent=textoQuemConta();
     }
     function textoQuemConta(){
+      if(PREVIA_INICIO)
+        return "Conta nova simulada da prévia do Joaquim, "+
+          "separada da sua conta de verdade.";
       if(usuarioReal&&contaRealAtiva())
         return "Você entrou como "+
           (usuarioReal.displayName||usuarioReal.email||"sua conta")+
@@ -17146,10 +17367,11 @@
         return "Conta real ligada: "+
           (usuarioReal.email||usuarioReal.displayName||"")+".";
       return MODO_AMIGO?
-        "Sem login: seu progresso fica só neste aparelho, "+
-          "nesta conta local.":
-        "Sem login: o progresso fica só neste navegador, "+
-          "na conta de demonstração.";
+        "Você ainda não entrou. Entre ou crie sua conta para "+
+          "estudar; progresso antigo deste aparelho se junta "+
+          "à conta, sem perder nada.":
+        "Sem login real: o progresso fica só neste navegador, "+
+          "na conta de demonstração do Joaquim.";
     }
 
     /* --- Saneamento do formato antigo (site real) ---
@@ -17887,6 +18109,26 @@
           b.onboarding.tutorialVisto);
         m.onboarding.ajudaVistas=Math.max(
           a.onboarding.ajudaVistas||0,b.onboarding.ajudaVistas||0);
+        /* Fluxo inicial: concluído em qualquer aparelho não
+           repete; pendente nos dois, fica o passo mais longe
+           e nenhuma resposta some. */
+        m.onboarding.inicioPendente=!m.onboarding.feito&&
+          !!(a.onboarding.inicioPendente&&
+             b.onboarding.inicioPendente);
+        m.onboarding.inicioPasso=Math.max(
+          a.onboarding.inicioPasso||0,b.onboarding.inicioPasso||0);
+        ["concursoId","diasSemana","questoesDia","tempoDiaMin","experiencia","provaHorizonteMeses"].forEach(
+          function(campo){
+            if(!m.onboarding[campo])
+              m.onboarding[campo]=a.onboarding[campo]||
+                b.onboarding[campo]||m.onboarding[campo];
+          });
+        m.onboarding.tutorialAposInicio=!!(
+          a.onboarding.tutorialAposInicio||
+          b.onboarding.tutorialAposInicio);
+        m.onboarding.gradeOcultaInicial=!!(
+          a.onboarding.gradeOcultaInicial||
+          b.onboarding.gradeOcultaInicial);
       }
       if(a.descoberta&&b.descoberta){
         m.descoberta=clonarJson(recente.descoberta);
@@ -17899,6 +18141,13 @@
         m.descoberta.nivel=Object.assign({},
           antigo.descoberta.nivel||{},
           recente.descoberta.nivel||{});
+        var diagA=(a.descoberta.diagnostico||{respostas:[]}).respostas||[];
+        var diagB=(b.descoberta.diagnostico||{respostas:[]}).respostas||[];
+        m.descoberta.diagnostico=clonarJson(
+          diagB.length>diagA.length?b.descoberta.diagnostico:
+          a.descoberta.diagnostico||{qids:[],respostas:[]});
+        if(m.descoberta.diagnosticoFeito)
+          m.descoberta.diagnostico={qids:[],respostas:[]};
       }
       if(a.passoDia&&b.passoDia){
         if(a.passoDia.data===b.passoDia.data){
@@ -18013,13 +18262,13 @@
         if(nuvemSuspensaFiscal||window.__testeAutomatico)return;
         if(apagandoContaReal)return;
         if(user){
-          if(PREVIA_AMIGO){usuarioReal=user;return;}
+          if(PREVIA_AMIGO||PREVIA_INICIO){usuarioReal=user;return;}
           trocarParaContaReal(user);
         }else{
           var eraReal=contaRealAtiva();
           usuarioReal=null;
           syncPuxouParaUid=null;syncHash=null;syncSujo=false;
-          if(eraReal&&!PREVIA_AMIGO){
+          if(eraReal&&!PREVIA_AMIGO&&!PREVIA_INICIO){
             /* Sessão acabou ou saiu em outra aba: volta para a
                conta local, sem apagar a cópia da conta real. */
             voltarParaContaBase(true);
@@ -18043,8 +18292,9 @@
       if(codigo==="auth/popup-closed-by-user"||
          codigo==="auth/cancelled-popup-request"||
          codigo==="auth/user-cancelled")
-        return "Login cancelado. Sem login, o progresso fica "+
-          "só neste aparelho.";
+        return "Login cancelado. Para estudar, entre ou crie "+
+          "sua conta; o progresso guardado continua neste "+
+          "aparelho e se junta à conta ao entrar.";
       if(codigo==="auth/network-request-failed"||
          navigator.onLine===false)
         return "Sem internet agora. Seu progresso continua "+
@@ -18096,7 +18346,7 @@
     }
     function entrarComGoogle(botao){
       if(window.__testeAutomatico){concluirLogin();return;}
-      if(PREVIA_AMIGO){
+      if(PREVIA_AMIGO||PREVIA_INICIO){
         mostrarEstadoLogin(textoNotaLogin(),true);return;}
       if(loginRealEmCurso)return;
       loginRealEmCurso=true;
@@ -18138,7 +18388,7 @@
     }
     function enviarLinkEmail(email,botao){
       if(window.__testeAutomatico){concluirLogin();return;}
-      if(PREVIA_AMIGO){
+      if(PREVIA_AMIGO||PREVIA_INICIO){
         mostrarEstadoLogin(textoNotaLogin(),true);return;}
       if(loginRealEmCurso)return;
       loginRealEmCurso=true;
@@ -18229,6 +18479,43 @@
     }
     var loginAguardandoConfirmacaoLink=false;
 
+    /* Progresso local antigo sem conta ("amigo", do tempo do
+       Começar agora): não libera estudar deslogado e não é
+       apagado. Ao entrar/criar conta na versão do usuário,
+       ele se junta à conta uma vez só; a marca abaixo impede
+       o mesmo progresso local de entrar depois em outra conta
+       neste aparelho. A cópia local continua guardada. */
+    var CHAVE_LOCAL_AMIGO_MESCLADO=
+      "trilha-demo:local-amigo-mesclado:v1";
+    function localAmigoJaMesclado(){
+      try{
+        var marca=JSON.parse(localStorage.getItem(
+          CHAVE_LOCAL_AMIGO_MESCLADO)||"null");
+        return !!(marca&&typeof marca.uid==="string"&&marca.uid);
+      }catch(e){return false;}
+    }
+    function marcarLocalAmigoMesclado(uid){
+      try{
+        localStorage.setItem(CHAVE_LOCAL_AMIGO_MESCLADO,
+          JSON.stringify({uid:uid,em:new Date().toISOString()}));
+      }catch(e){}
+    }
+    function lerProgressoLocalAmigoGuardado(){
+      var arm=armazenamento();
+      if(!arm)return null;
+      try{
+        var bruto=arm.getItem("trilha-demo:estado:v2:amigo");
+        if(!bruto)return null;
+        var env=JSON.parse(bruto);
+        if(!env||env.formato!=="trilha-demo-estado"||
+           env.conta!=="amigo")return null;
+        var dados=sanitizarDados(env.dados);
+        if(!dados||!temConteudoDemo(dados))return null;
+        return {dados:dados,
+          salvoEm:typeof env.salvoEm==="string"?env.salvoEm:null};
+      }catch(e){return null;}
+    }
+
     /* --- Troca de conta neste aparelho, sem misturar --- */
     function trocarParaContaReal(user){
       if(!user||!user.uid||apagandoContaReal)return;
@@ -18241,15 +18528,28 @@
       }catch(e){}
       var destino="real:"+user.uid;
       if(CONTA_EXEMPLO!==destino){
-        /* Progresso local de verdade da demonstração (sem os
-           números de exemplo) acompanha a conta ao entrar. A
-           conta local do amigo nunca mistura com a real. */
+        /* Progresso local de verdade acompanha a conta ao
+           entrar/criar: na demonstração, sem os números de
+           exemplo; na versão do usuário, o progresso antigo
+           sem conta se junta à conta, sem perda. */
         var locaisParaMesclar=null;
-        if(CONTA_EXEMPLO==="joaquim-exemplo"&&
+        var salvoEmLocais=null;
+        var reivindicarLocalAmigo=false;
+        if(CONTA_EXEMPLO==="amigo"&&MODO_AMIGO&&
+           !PREVIA_AMIGO&&!localAmigoJaMesclado()){
+          var atuaisAmigo=sanitizarDados(coletarDados());
+          if(atuaisAmigo&&temConteudoDemo(atuaisAmigo)){
+            locaisParaMesclar=atuaisAmigo;
+            salvoEmLocais=ultimoSalvoEmLocal;
+            reivindicarLocalAmigo=true;
+          }
+        }else if(CONTA_EXEMPLO==="joaquim-exemplo"&&
            !estado.dadosExemplo){
           var atuais=sanitizarDados(coletarDados());
-          if(atuais&&temConteudoDemo(atuais))
+          if(atuais&&temConteudoDemo(atuais)){
             locaisParaMesclar=atuais;
+            salvoEmLocais=ultimoSalvoEmLocal;
+          }
         }
         salvarEstadoAgora();
         fecharSobreposicoesTroca();
@@ -18259,11 +18559,32 @@
         if(locaisParaMesclar){
           var mesclados=mesclarDemo(
             sanitizarDados(coletarDados()),locaisParaMesclar,
-            ultimoSalvoEmLocal,new Date().toISOString());
-          if(mesclados)aplicarDadosMesclados(mesclados);
+            ultimoSalvoEmLocal,
+            salvoEmLocais||new Date().toISOString());
+          if(mesclados){
+            aplicarDadosMesclados(mesclados);
+            if(reivindicarLocalAmigo)
+              marcarLocalAmigoMesclado(user.uid);
+          }
         }
         aplicarContaNaTela();
         mostrarAvisoProgressoPendente();
+      }else if(MODO_AMIGO&&!PREVIA_AMIGO&&
+               !localAmigoJaMesclado()){
+        /* Já estava na cópia da conta real neste aparelho, mas
+           ainda existe progresso local antigo sem conta: junta
+           agora, uma vez só, sem apagar a cópia local. */
+        var guardadoAmigo=lerProgressoLocalAmigoGuardado();
+        if(guardadoAmigo){
+          var mescladosAmigo=mesclarDemo(
+            sanitizarDados(coletarDados()),guardadoAmigo.dados,
+            ultimoSalvoEmLocal,guardadoAmigo.salvoEm);
+          if(mescladosAmigo){
+            aplicarDadosMesclados(mescladosAmigo);
+            marcarLocalAmigoMesclado(user.uid);
+            aplicarContaNaTela();
+          }
+        }
       }
       marcarEntrada();
       atualizarContaNaTela();
@@ -18843,6 +19164,16 @@
       adaptador.salvar("real:teste-a",mesclado);
       adaptador.salvar("real:teste-b",ladoA);
       adaptador.salvar("amigo",ladoB);
+      /* Progresso local antigo sem conta se junta à conta ao
+         entrar/criar, sem perder questão, caderno ou palavra. */
+      var contaComLocalAntigo=mesclarDemo(
+        adaptador.ler("real:teste-b"),adaptador.ler("amigo"),
+        "2026-12-18T10:00:00.000Z","2026-12-18T11:00:00.000Z");
+      afirmar(contaComLocalAntigo.pontos===160&&
+        contaComLocalAntigo.feitas.length===4&&
+        contaComLocalAntigo.caderno.length===2&&
+        contaComLocalAntigo.vocab.length===2,
+        "progresso local antigo não se juntou à conta sem perda");
       var depoisDeSair=adaptador.ler("real:teste-a");
       afirmar(depoisDeSair&&depoisDeSair.pontos===160&&
         depoisDeSair.feitas.length===4,
@@ -18850,10 +19181,11 @@
       afirmar(adaptador.ler("real:teste-b").pontos===100&&
         adaptador.ler("amigo").pontos===160,
         "contas diferentes se misturaram no adaptador simulado");
-      return "Mescla sem perda, migração do formato antigo "+
-        "com o antigo guardado, backup inválido recusado, "+
-        "sair sem perda e contas separadas conferidos no "+
-        "adaptador simulado, sem tocar conta real.";
+      return "Mescla sem perda (inclusive progresso local "+
+        "antigo sem conta entrando na conta), migração do "+
+        "formato antigo com o antigo guardado, backup inválido "+
+        "recusado, sair sem perda e contas separadas conferidos "+
+        "no adaptador simulado, sem tocar conta real.";
     }
 
     /* --- Ligação na abertura --- */
@@ -19946,6 +20278,19 @@
         prepararPilulasSegmentadas(viewEl,false);
       fecharPerfil();fecharPopsTopo();
       agendarAquecimento();
+      if(tela==="treinar"&&estado.onboarding&&
+         estado.onboarding.tutorialAposInicio&&
+         !estado.onboarding.tutorialVisto&&
+         !inicioContaNovaPendente()){
+        estado.onboarding.tutorialAposInicio=false;
+        salvarEstadoAgora();
+        setTimeout(function(){
+          if(telaAtual==="treinar"&&
+             !document.getElementById("onbFundo")
+               .classList.contains("aberto"))
+            iniciarTutorial(false);
+        },350);
+      }
     }
 
     /* ===== Troca de aba deslizando (celular) =====
@@ -20230,7 +20575,7 @@
       pilhaTelas.length=0;progressoSecao="";rolagemPorAba={};
       montarMenus();atualizarTopo();
       var saudacao=document.getElementById("saudacaoTitulo");
-      if(saudacao)saudacao.textContent=MODO_AMIGO?"Olá!":
+      if(saudacao)saudacao.textContent=(MODO_AMIGO||PREVIA_INICIO)?"Olá!":
         (usuarioReal&&usuarioReal.displayName?
           "Olá, "+String(usuarioReal.displayName).split(" ")[0]+"!":
           "Olá, Joaquim!");
@@ -20275,7 +20620,7 @@
       catch(e){}
     }
     function abrirVersaoAmigo(botao){
-      if(PREVIA_AMIGO||MODO_AMIGO)return;
+      if(PREVIA_AMIGO||MODO_AMIGO||PREVIA_INICIO)return;
       /* Guarda a conta do Joaquim como está antes de trocar:
          voltar restaura do guardado, sem perda. */
       salvarEstadoAgora();
@@ -20302,10 +20647,10 @@
       boasVindasMostrada=false;
       montarBarraPreviaAmigo();
       aplicarContaNaTela();
-      /* Mesma entrada de quem abre o link do amigo: sem marca
-         de entrada, login limpo com Começar agora; com marca,
-         direto na tela inicial da conta dele. */
-      if(!contaEntrada){
+      /* Mesma entrada de quem abre o link do amigo: sem conta
+         real logada, login limpo com Criar conta; progresso
+         local antigo não libera a prévia. */
+      if(!entradaContaLiberada()){
         irParaDireto("treinar",false);
         abrirLogin();
       }else{
@@ -20361,6 +20706,159 @@
       agendarPreRender();
     }
 
+    /* ===== Prévia do começo: conta nova simulada (18/12) =====
+       O login real é bloqueado pelo servidor no cartão do
+       Muse, então ele não conseguia passar da tela de entrada
+       para ver as perguntas e o tutorial. Esta porta, só na
+       demonstração dele, troca para uma conta simulada
+       separada ("joaquim-previa-inicio", chaves próprias neste
+       aparelho) e percorre o caminho exato da pessoa nova:
+       perguntas essenciais, fala do Kitsu, diagnóstico de 10
+       questões, resumo da grade, tutorial e tela inicial.
+       Não é entrada sem conta para usuário: no modo amigo e
+       no link de teste o botão nem nasce, o login real fica
+       desligado aqui dentro e nada sincroniza com a nuvem
+       (a conta simulada não é "real:<uid>"). Voltar restaura
+       a conta dele do guardado; Reiniciar zera só a simulada,
+       para testar de novo quantas vezes quiser. */
+    function medirBarraPreviaInicio(){
+      var barra=document.getElementById("previaInicioBarra");
+      if(barra)document.documentElement.style.setProperty(
+        "--previa-amigo-altura",barra.offsetHeight+"px");
+    }
+    function montarBarraPreviaInicio(){
+      if(document.getElementById("previaInicioBarra")){
+        medirBarraPreviaInicio();return;}
+      var barra=document.createElement("div");
+      barra.id="previaInicioBarra";
+      barra.className="previa-amigo-barra previa-inicio-barra";
+      barra.setAttribute("role","region");
+      barra.setAttribute("aria-label",
+        "Prévia do Joaquim, conta nova simulada");
+      barra.innerHTML=
+        '<button type="button" class="voltar previa-amigo-voltar" id="previaInicioVoltar">'+
+          ic("voltar")+'Voltar para minha conta</button>'+
+        '<div class="previa-amigo-texto">'+
+          '<div class="previa-amigo-titulo">Prévia do Joaquim</div>'+
+          '<div class="previa-amigo-sub">Conta nova simulada, só na demonstração: perguntas, diagnóstico e tutorial como pessoa nova. Nada aqui mexe na sua conta nem vai para a nuvem.</div>'+
+        '</div>'+
+        '<button type="button" class="voltar previa-amigo-voltar" id="previaInicioReiniciar">'+
+          ic("repetir")+'Reiniciar prévia</button>';
+      document.body.appendChild(barra);
+      barra.querySelector("#previaInicioVoltar")
+        .addEventListener("click",function(){
+          fecharPreviaInicio(true);});
+      barra.querySelector("#previaInicioReiniciar")
+        .addEventListener("click",function(){
+          reiniciarPreviaInicio();});
+      medirBarraPreviaInicio();
+      if(!window.__previaInicioHistorico){
+        window.__previaInicioHistorico=true;
+        window.addEventListener("resize",medirBarraPreviaInicio);
+        window.addEventListener("popstate",function(){
+          if(PREVIA_INICIO)fecharPreviaInicio(true);});
+      }
+      try{history.pushState({previaInicio:true},"");}
+      catch(e){}
+    }
+    function abrirPreviaInicio(){
+      if(MODO_AMIGO||PREVIA_AMIGO)return;
+      if(PREVIA_INICIO){reiniciarPreviaInicio();return;}
+      /* Guarda a conta dele como está antes de trocar:
+         voltar restaura do guardado, sem perda. */
+      salvarEstadoAgora();
+      fecharSobreposicoesTroca();
+      if(window.EditorVisual&&
+         document.body.classList.contains("editor-visual-ativo"))
+        window.EditorVisual.sair();
+      previaInicioVolta={tela:telaAtual,rolagem:window.scrollY,
+        progressoSecao:progressoSecao,conta:CONTA_EXEMPLO,
+        loginAberta:document.getElementById("loginTela")
+          .classList.contains("aberta")};
+      PREVIA_INICIO=true;
+      window.__previaInicio=true;
+      document.documentElement.classList.add("previa-inicio-ativa");
+      document.body.classList.add("previa-inicio-ativa");
+      definirContaAtiva("joaquim-previa-inicio");
+      avisoProgressoPendente="";
+      restaurarEstadoGuardado();
+      boasVindasMostrada=false;
+      montarBarraPreviaInicio();
+      aplicarContaNaTela();
+      loginNovo=false;fecharLogin();
+      irParaDireto("treinar",false);
+      /* Mesmo caminho de quem acabou de criar a conta:
+         perguntas pendentes abrem na hora; quem já passou
+         pelo começo na prévia cai na inicial e pode
+         reiniciar pela barra para ver tudo de novo. */
+      if(!estado.onboarding.feito)entradaQuaseZero();
+      else if(!estado.onboarding.tutorialVisto)
+        iniciarTutorial(false);
+      else avisar("Prévia do Joaquim: você já passou pelo "+
+        "começo nesta conta simulada. Toque em Reiniciar "+
+        "prévia, na barra do topo, para ver as perguntas e "+
+        "o tutorial de novo.");
+      mostrarAvisoProgressoPendente();
+      agendarPreRender();
+    }
+    function reiniciarPreviaInicio(){
+      if(!PREVIA_INICIO)return;
+      fecharSobreposicoesTroca();fecharLogin();
+      limparLoginTemporario();
+      /* Zera só a conta simulada: perguntas, diagnóstico,
+         grade e tutorial nascem de novo, como pessoa nova. */
+      zerarEstado();
+      apagarEstadoGuardado();
+      marcarEntrada();
+      boasVindasMostrada=false;avisoProgressoPendente="";
+      aplicarContaNaTela();
+      irParaDireto("treinar",false);
+      entradaQuaseZero();
+      avisar("Prévia reiniciada: conta nova simulada, do "+
+        "zero. Sua conta de verdade não foi tocada.");
+      agendarPreRender();
+    }
+    function fecharPreviaInicio(avisarVolta){
+      if(!PREVIA_INICIO)return;
+      /* Salva a conta simulada antes de sair: o que ele fez
+         na prévia fica guardado nela, e só nela. */
+      salvarEstadoAgora();
+      fecharSobreposicoesTroca();
+      PREVIA_INICIO=false;
+      window.__previaInicio=false;
+      document.documentElement.classList.remove(
+        "previa-inicio-ativa");
+      document.body.classList.remove("previa-inicio-ativa");
+      document.documentElement.style.removeProperty(
+        "--previa-amigo-altura");
+      var barra=document.getElementById("previaInicioBarra");
+      if(barra)barra.remove();
+      var volta=previaInicioVolta||
+        {tela:"treinar",rolagem:0,progressoSecao:"",
+         conta:"joaquim-exemplo",loginAberta:true};
+      definirContaAtiva(volta.conta||"joaquim-exemplo");
+      avisoProgressoPendente="";
+      restaurarEstadoGuardado();
+      aplicarContaNaTela();
+      previaInicioVolta=null;
+      progressoSecao=volta.progressoSecao||"";
+      preservarSecaoProgresso=volta.tela==="progresso";
+      irParaDireto(volta.tela,false);
+      window.scrollTo(0,volta.rolagem||0);
+      if(volta.loginAberta)abrirLogin();
+      else fecharLogin();
+      mostrarAvisoProgressoPendente();
+      if(avisarVolta)
+        avisar("Você saiu da prévia. Sua conta voltou do "+
+          "jeito que estava; a conta simulada ficou "+
+          "guardada separada, para continuar depois.");
+      /* Conta real de volta: retoma a sincronização do
+         ponto em que estava, sem empurrar nada da prévia. */
+      if(usuarioReal&&contaRealAtiva()&&!nuvemSuspensaFiscal)
+        tentarSyncDeNovo();
+      agendarPreRender();
+    }
+
     /* ===== Fiscal na própria página (correção 18/12) =====
        O painel de testes automáticos roda os 11 caminhos
        aqui dentro, sem quadro, cópia da página, blob nem
@@ -20402,10 +20900,10 @@
       }
     }
     function entradaFiscalComoAbertura(){
-      /* Mesma entrada da abertura do aplicativo: sem marca
-         de entrada, login; com marca, tela inicial e o
-         próximo passo de quem acabou de entrar. */
-      if(!contaEntrada){
+      /* Mesma entrada da abertura do aplicativo: sem conta de
+         teste logada, login; com ela, tela inicial e o próximo
+         passo de quem acabou de entrar. */
+      if(!entradaContaLiberada()){
         irParaDireto("treinar",false);abrirLogin();
       }else{
         fecharLogin();irParaDireto("treinar",false);
@@ -20430,6 +20928,13 @@
       armazemCache=armazenamentoFiscal;
       definirContaAtiva("teste-automatico");
       MODO_AMIGO=!!amigo;PREVIA_AMIGO=false;
+      PREVIA_INICIO=false;window.__previaInicio=false;
+      document.documentElement.classList.remove(
+        "previa-inicio-ativa");
+      document.body.classList.remove("previa-inicio-ativa");
+      var barraPreviaFiscal=document.getElementById(
+        "previaInicioBarra");
+      if(barraPreviaFiscal)barraPreviaFiscal.remove();
       window.__modoUsuario=!!amigo;
       window.__previaAmigo=false;
       window.__testeAutomatico=true;
@@ -20476,6 +20981,8 @@
           nuvemSuspensa:nuvemSuspensaFiscal,
           usuarioRealUid:usuarioReal?usuarioReal.uid:null,
           previaAmigo:PREVIA_AMIGO,
+          previaInicio:PREVIA_INICIO,
+          previaInicioVolta:clonarFiscal(previaInicioVolta),
           modoUsuarioFlag:!!window.__modoUsuario,
           previaFlag:!!window.__previaAmigo,
           testeFlag:!!window.__testeAutomatico,
@@ -20560,6 +21067,9 @@
         definirContaAtiva(retrato.conta);
         MODO_AMIGO=retrato.modoAmigo;
         PREVIA_AMIGO=retrato.previaAmigo;
+        PREVIA_INICIO=!!retrato.previaInicio;
+        window.__previaInicio=PREVIA_INICIO;
+        previaInicioVolta=retrato.previaInicioVolta||null;
         window.__modoUsuario=retrato.modoUsuarioFlag;
         window.__previaAmigo=retrato.previaFlag;
         window.__testeAutomatico=retrato.testeFlag;
@@ -20567,6 +21077,14 @@
           retrato.classesHtml.join(" ");
         document.body.classList.toggle(
           "previa-amigo-ativa",retrato.previaAmigo);
+        document.body.classList.toggle(
+          "previa-inicio-ativa",PREVIA_INICIO);
+        if(PREVIA_INICIO)montarBarraPreviaInicio();
+        else{
+          var barraPreviaVolta=document.getElementById(
+            "previaInicioBarra");
+          if(barraPreviaVolta)barraPreviaVolta.remove();
+        }
         document.title=retrato.titulo;
         window.abrirQuestaoExemplo=retrato.modoAmigo?
           undefined:abrirQuestaoExemplo;
@@ -20633,8 +21151,87 @@
          liberado pelo servidor. */
       verificarEtapa5:function(){
         return verificarEtapa5Interno();},
+      /* Cenários da grade até a prova, sem tocar progresso:
+         1h/dia prova perto corta e prioriza; 8h/dia prova
+         longe aprofunda com meta maior; sem data usa
+         horizonte. Meta sempre cabe no tempo. */
+      verificarGradePersonalizada:function(){
+        function conferir(cond,msg){if(!cond)throw new Error(msg);}
+        var perto=montarGradePersonalizada({diasSemana:5,
+          tempoDiaMin:60,experiencia:"pouco",diasAteProva:28,
+          dataAlvo:chaveData(new Date(Date.now()+28*864e5)),
+          estimada:false,nivel:{}});
+        conferir(perto.planoProva.metaQuestoes===20,
+          "1h/dia não virou meta de 20 questões");
+        conferir(perto.materias.length<=5&&
+          perto.planoProva.cortadas.length>=1,
+          "prova perto com 1h/dia não cortou matéria com honestidade");
+        conferir(perto.planoProva.faseAtual==="revisoes-simulados",
+          "prova em 4 semanas não caiu em revisões e simulados");
+        var longe=montarGradePersonalizada({diasSemana:6,
+          tempoDiaMin:480,experiencia:"nunca",diasAteProva:240,
+          dataAlvo:chaveData(new Date(Date.now()+240*864e5)),
+          estimada:true,nivel:{}});
+        conferir(longe.planoProva.metaQuestoes===160,
+          "8h/dia não virou meta de 160 questões");
+        conferir(longe.materias.length>perto.materias.length,
+          "8h/dia prova longe não aprofundou com mais matérias");
+        conferir(longe.planoProva.faseAtual==="base",
+          "prova longe de quem nunca estudou não começou pela base");
+        conferir(longe.planoProva.revisaoTeto<=15,
+          "revisão de 8h/dia ficou sem teto");
+        var semData=montarGradePersonalizada({diasSemana:3,
+          tempoDiaMin:30,experiencia:"meses",diasAteProva:180,
+          dataAlvo:chaveData(new Date(Date.now()+180*864e5)),
+          estimada:true,nivel:{}});
+        conferir(semData.planoProva.metaQuestoes===10&&
+          semData.planoProva.estimada,
+          "30 min sem data não virou meta de 10 com horizonte estimado");
+        conferir(semData.modo==="uma",
+          "30 min/dia não focou em uma matéria por dia");
+        var umDia=montarGradePersonalizada({diasSemana:1,
+          tempoDiaMin:60,experiencia:"nunca",diasAteProva:180,
+          dataAlvo:chaveData(new Date(Date.now()+180*864e5)),
+          estimada:true,nivel:{}});
+        var seteDias=montarGradePersonalizada({diasSemana:7,
+          tempoDiaMin:60,experiencia:"pouco",diasAteProva:180,
+          dataAlvo:chaveData(new Date(Date.now()+180*864e5)),
+          estimada:true,nivel:{}});
+        [perto,longe,semData,umDia,seteDias].forEach(function(g){
+          conferir(g.planoProva.fases.length>=2&&
+            g.planoProva.simuladoACadaDias>=7,
+            "grade sem fases ou sem simulado periódico");
+          var diasComMateria=DIAS_SEMANA.filter(function(d){
+            return g.semana[d].length;}).length;
+          conferir(diasComMateria===g.planoProva.diasSemana,
+            "semana da grade não bate com os dias escolhidos");
+          /* Salvar e reler não pode apagar data futura:
+             era o defeito "Base ... a" / "a partir de .". */
+          var relida=sanitizarGrade(g);
+          conferir(relida&&relida.planoProva&&
+            relida.planoProva.dataAlvo===g.planoProva.dataAlvo&&
+            relida.planoProva.fases.every(function(f){
+              return f.inicio&&f.fim&&
+                formatarDataProva(f.inicio)&&
+                formatarDataProva(f.fim);}),
+            "data futura da fase sumiu ao salvar a grade");
+        });
+        conferir(apelidoMateria(
+            materiaPorNome("Direito Administrativo"))===
+            "Direito Administrativo"&&
+          apelidoMateria(materiaPorNome(
+            "Raciocínio Lógico-Matemático"))===
+            "Raciocínio Lógico-Matemático",
+          "nome de matéria voltou cortado na grade");
+        return "Grade conferida em 5 cenários (inclui 1 e 7 dias por semana): 1h/dia prova perto "+
+          "(meta 20, corta matéria, revisões e simulados), "+
+          "8h/dia prova longe (meta 160, mais matérias, base, "+
+          "revisão com teto) e 30 min sem data (meta 10, uma "+
+          "matéria por dia, horizonte estimado).";
+      },
       chavesIsolamento:function(){
-        var chaves=[CHAVE_ULTIMA_CONTA_REAL,CHAVE_EMAIL_LINK];
+        var chaves=[CHAVE_ULTIMA_CONTA_REAL,CHAVE_EMAIL_LINK,
+          CHAVE_LOCAL_AMIGO_MESCLADO];
         if(usuarioReal){
           var conta="real:"+usuarioReal.uid;
           chaves.push("trilha-demo:estado:v2:"+conta,
@@ -20836,7 +21433,10 @@
     function onboardingPadrao(feito){
       return {feito:!!feito,materia:null,pendenteMateria:false,
         provaTipo:"",provaData:"",trava:"",cebraspe:"",formatoVisto:false,
-        ajudaVistas:0,tutorialVisto:!!feito};
+        ajudaVistas:0,tutorialVisto:!!feito,concursoId:"",
+        diasSemana:0,questoesDia:0,tempoDiaMin:0,experiencia:"",
+        provaHorizonteMeses:0,inicioPasso:0,
+        inicioPendente:!feito,tutorialAposInicio:false,gradeOcultaInicial:!!feito};
     }
     function dataProvaValida(v){
       if(typeof v!=="string")return "";
@@ -20880,6 +21480,11 @@
         return {titulo:"Ritmo normal de construção",
           detalhe:"Simulado completo 1 vez por mês, por enquanto. O ritmo aperta quando a prova chegar perto."};
       }
+      if(onb.provaTipo==="horizonte")return {titulo:"Prova ainda sem data certa",
+        detalhe:"Plano montado para um horizonte de "+
+          (onb.provaHorizonteMeses>=9?"mais de 6 meses":
+           plural(onb.provaHorizonteMeses||6,"mês","meses"))+
+          ". Quando a data sair, a grade recalcula sem apagar seu progresso."};
       if(onb.provaTipo==="edital-sem-data")return {titulo:"Edital saiu, prova sem data",
         detalhe:"Ritmo firme, sem contagem inventada. Quando a data sair, coloque no Planejamento."};
       if(onb.provaTipo==="sem-edital")return {titulo:"Edital ainda não saiu",
@@ -21156,7 +21761,7 @@
             fala:"Segunda a sexta, fim de semana livre. Descanso também é treino."},
            {valor:"todo-dia",rotulo:"Todo dia",icone:"chama",
             sub:"Um pouco todo dia, sem dia de folga",
-            fala:"Todo dia, então. Pouco e sempre vence muito de vez em quando."},
+            fala:"Todo dia?! Tá, respeito: pouco e sempre, cada dia leve pra você não queimar."},
            {valor:"escolher",rotulo:"Escolher os dias",icone:"ajustes",
             sub:"Você marca os dias; dia de descanso não quebra a sequência",
             fala:"Você manda nos dias. O descanso que você escolher não quebra nada."}]},
@@ -21211,6 +21816,10 @@
        algo visível. Quem já tem progresso não perde nada e não
        refaz nada: só ganha a grade se ainda não tiver uma. */
     function entradaQuaseZero(){
+      /* Conta nova: 5 perguntas essenciais + diagnóstico antes
+         de estudar. Conta existente/configurada não repete. */
+      if(inicioContaNovaPendente()){abrirInicioContaNova();return;}
+      recalcularGradeSeFaseMudou();
       var semProgresso=estado.stats.total.respondidas===0&&
         estado.pontos===0;
       if(!estado.grade&&!estado.gradePendente)
@@ -21235,6 +21844,360 @@
       fecharOnboarding();agendarSalvar();
       irPara("treinar",false);
       avisar("Tudo bem pular. Seu plano continua pronto na tela inicial.");
+    }
+    /* ===== Conta nova: 5 perguntas essenciais + diagnóstico =====
+       Uma por tela, com o Kitsu acompanhando. Só pergunta que
+       muda a grade: concurso, quando é a prova, dias por
+       semana, tempo por dia e experiência. Tocar só marca;
+       quem avança é o Continuar. Cada resposta salva na hora:
+       fechar no meio retoma de onde parou. Conta existente ou
+       já configurada não repete nada disso. */
+    function inicioContaNovaPendente(){
+      return !estado.dadosExemplo&&!!(estado.onboarding&&
+        estado.onboarding.inicioPendente);
+    }
+    var inicioTempoAvancado=false;
+    function perguntasInicio(){
+      var lista=[
+        {id:"concurso",titulo:"Qual concurso você vai fazer?",
+         sub:"Hoje só o INSS tem conteúdo real aqui. Quando outro concurso real entrar, ele aparece nesta lista.",
+         pose:"reacao:alvo",
+         fala:"Oi! Eu sou o Kitsu. Me conta seu concurso que eu monto sua grade até a prova.",
+         opcoes:concursosAtivos().map(function(c){
+           return {valor:c.id,rotulo:c.concurso,icone:"trofeu",
+             sub:c.cargo+" · banca "+c.banca+" · questões reais",
+             fala:"INSS, banca Cebraspe. Boa: é o concurso com questões reais aqui hoje."};
+         })},
+        {id:"prova",titulo:"Quando é a sua prova?",
+         sub:"Isso decide o ritmo: perto da prova, prioriza o que mais cai; longe, constrói a base sem pressa.",
+         pose:"reacao:calendario",
+         fala:"Sem data certa, sem problema: escolhe um horizonte que eu trabalho com ele e recálculo quando a data sair.",
+         opcoes:[
+           {valor:"data",rotulo:"Já sei a data",icone:"calendarioCheck",
+            sub:"Você coloca o dia e a grade conta até lá",
+            fala:"Data marcada! Agora eu conto os dias e monto o caminho até lá, sem chute."},
+           {valor:"horizonte-1",rotulo:"Ainda não sei · cerca de 1 mês",icone:"relogio",
+            sub:"Reta curta: foco no que mais cai",
+            fala:"Um mês? Modo turbo: só o que mais cai, sem enrolação."},
+           {valor:"horizonte-3",rotulo:"Ainda não sei · cerca de 3 meses",icone:"calendario",
+            sub:"Tempo de construir e revisar",
+            fala:"Três meses: dá pra construir, revisar e ainda simular. Ritmo bonito."},
+           {valor:"horizonte-6",rotulo:"Ainda não sei · cerca de 6 meses",icone:"camadas",
+            sub:"Base forte, sem pressa",
+            fala:"Seis meses: base forte, fase por fase, sem correria."},
+           {valor:"horizonte-9",rotulo:"Ainda não sei · mais de 6 meses",icone:"livro2",
+            sub:"Construção longa, aprofundando aos poucos",
+            fala:"Tempo longo: aprofundar aos poucos, sem repetir à toa nem te queimar."}]},
+        {id:"dias",titulo:"Quantos dias por semana você consegue estudar?",
+         sub:"Dia de descanso não quebra sequência e falta não vira dívida.",
+         pose:"reacao:despertador",
+         fala:"Meta boa é a que cabe na sua vida de verdade. Toca nos dias que você consegue.",
+         opcoes:[1,2,3,4,5,6,7].map(function(n){
+           var dias=diasDaSemanaPorQuantidade(n);
+           return {valor:String(n),rotulo:n===1?"1 dia por semana":n+" dias por semana",
+             icone:"calendario",
+             sub:textoDiasResumo(dias),
+             visual:'<span class="inicio-semana" aria-hidden="true">'+
+               DIAS_SEMANA.map(function(d){
+                 return '<i class="'+(dias.indexOf(d)>=0?"ativo":"")+
+                   '">'+d.charAt(0)+'</i>';}).join("")+'</span>',
+             fala:{
+               1:"1 dia por semana: pouco, mas é um começo de verdade. Nesse dia, a gente capricha.",
+               2:"2 dias por semana: constância leve, sem pesar na rotina.",
+               3:"3 dias por semana: ritmo clássico, com respiro entre um dia e outro.",
+               4:"4 dias por semana: já é treino sério, e ainda sobra descanso.",
+               5:"5 dias por semana: semana de estudo de verdade, fim de semana livre.",
+               6:"6 dias por semana: quase todo dia! Um diazinho de folga pra recarregar.",
+               7:"7 dias por semana: todo dia?! Tá, respeito. Sem folga, então eu deixo cada dia leve pra você não queimar."
+             }[n]};
+         })},
+        {id:"tempo",titulo:"Quanto tempo por dia você consegue estudar?",
+         sub:"Eu converto em meta de questões que cabe nesse tempo, contando teoria e revisão.",
+         pose:"reacao:cafe",
+         fala:"Pouco tempo bem usado vence muito tempo bagunçado. Dá pra ajustar depois, relaxa.",
+         opcoes:(inicioTempoAvancado?
+           [30,60,120,180,240,360,480]:[30,60,120,180,240])
+           .map(function(t){
+           var meta=metaQuestoesPorTempo(t);
+           var cheios=Math.max(1,Math.round(t/480*8));
+           return {valor:String(t),rotulo:textoTempoDia(t)+" por dia",
+             icone:"relogio",
+             sub:"Meta de "+meta+" questões por dia",
+             visual:'<span class="inicio-tempo-barra" aria-hidden="true">'+
+               [1,2,3,4,5,6,7,8].map(function(i){
+                 return '<i class="'+(i<=cheios?"ativo":"")+'"></i>';
+               }).join("")+'</span>',
+             fala:{
+               30:"30 minutinhos: meta de "+meta+" questões. Pouco por dia, todo dia, vira muito.",
+               60:"1 hora por dia: meta de "+meta+" questões. Cabe na vida e rende de verdade.",
+               120:"2 horas por dia: meta de "+meta+" questões. Aí o plano anda bonito.",
+               180:"3 horas por dia: meta de "+meta+" questões. Carga forte, com pausas pra cabeça.",
+               240:"4 horas por dia: meta de "+meta+" questões. Eu divido em blocos pra não te queimar.",
+               360:"6 horas por dia: meta de "+meta+" questões. Modo maratona, com pausa de verdade no meio.",
+               480:"8 horas por dia: meta de "+meta+" questões. Uau. Blocos, pausas e nada de heroísmo sem descanso."
+             }[t]||(textoTempoDia(t)+" por dia: meta de "+meta+
+               " questões, sem te queimar.")};
+         })},
+        {id:"experiencia",titulo:"Você já estudou para esse concurso antes?",
+         sub:"É só o ponto de partida: seu desempenho real ajusta a grade depois.",
+         pose:"pensando",
+         fala:"Sem julgamento: é só para eu não te fazer repetir o que você já sabe.",
+         opcoes:[
+           {valor:"nunca",rotulo:"Nunca estudei",icone:"livro2",
+            sub:"Começa pela base, teoria curta + questões",
+            fala:"Do zero, então: base primeiro, um passo de cada vez. Eu seguro sua mão, prometo."},
+           {valor:"pouco",rotulo:"Um pouco",icone:"camadas",
+            sub:"Base rápida e já reforça os pontos fracos",
+            fala:"Um pouco já ajuda: base rápida e reforço onde o bicho pega."},
+           {valor:"meses",rotulo:"Já estudo há meses",icone:"alvo",
+            sub:"Aprofunda, revisa e simula desde cedo",
+            fala:"Você já tem estrada: aprofundar, revisar e simular. Sem repetir o que já sabe."}]}
+      ];
+      /* Concurso só vira pergunta quando houver mais de um
+         concurso real. Hoje o INSS é assumido, sem tela inútil;
+         a estrutura fica pronta para os próximos. */
+      if(concursosAtivos().length<=1){
+        var unico=concursosAtivos()[0];
+        if(unico&&!estado.onboarding.concursoId){
+          estado.onboarding.concursoId=unico.id;
+          estado.concursoId=unico.id;estado.concurso=unico.concurso;
+          estado.cargo=unico.cargo;estado.banca=unico.banca;
+        }
+        lista=lista.filter(function(q){return q.id!=="concurso";});
+      }
+      return lista;
+    }
+    function respostaInicio(perg){
+      var onb=estado.onboarding;
+      if(perg.id==="concurso")return onb.concursoId||null;
+      if(perg.id==="prova"){
+        if(onb.provaTipo==="data")return "data";
+        if(onb.provaTipo==="horizonte"&&onb.provaHorizonteMeses)
+          return "horizonte-"+onb.provaHorizonteMeses;
+        return null;
+      }
+      if(perg.id==="dias")return onb.diasSemana?String(onb.diasSemana):null;
+      if(perg.id==="tempo")return onb.tempoDiaMin?String(onb.tempoDiaMin):null;
+      if(perg.id==="experiencia")return onb.experiencia||null;
+      return null;
+    }
+    function inicioPassoValido(perg){
+      var r=respostaInicio(perg);
+      if(!r)return false;
+      if(perg.id==="prova"&&r==="data"){
+        var data=estado.onboarding.provaData;
+        return !!dataProvaValida(data)&&
+          diasEntre(chaveData(new Date()),data)>=0;
+      }
+      return true;
+    }
+    function salvarRespostaInicio(perg,valor){
+      var onb=estado.onboarding;
+      if(perg.id==="concurso"){
+        var c=concursosAtivos().filter(function(x){
+          return x.id===valor;})[0];
+        if(!c)return;
+        onb.concursoId=c.id;estado.concursoId=c.id;
+        estado.concurso=c.concurso;estado.cargo=c.cargo;
+        estado.banca=c.banca;
+      }else if(perg.id==="prova"){
+        if(valor==="data"){
+          onb.provaTipo="data";onb.provaHorizonteMeses=0;
+          if(!dataProvaValida(onb.provaData)){
+            var d=new Date();d.setMonth(d.getMonth()+3);
+            onb.provaData=chaveData(d);
+          }
+        }else{
+          var meses=Number(valor.replace("horizonte-",""))||6;
+          onb.provaTipo="horizonte";
+          onb.provaHorizonteMeses=meses;
+          var alvo=new Date();alvo.setMonth(alvo.getMonth()+meses);
+          onb.provaData=chaveData(alvo);
+        }
+      }else if(perg.id==="dias"){
+        onb.diasSemana=Number(valor);
+        estado.diasEstudo=diasDaSemanaPorQuantidade(onb.diasSemana);
+      }else if(perg.id==="tempo"){
+        onb.tempoDiaMin=Number(valor);
+        onb.questoesDia=metaQuestoesPorTempo(onb.tempoDiaMin);
+        estado.metaDia=onb.questoesDia;
+        estado.metaMinima=Math.min(5,estado.metaDia);
+      }else if(perg.id==="experiencia"){
+        onb.experiencia=valor;
+      }
+      salvarEstadoAgora();
+    }
+    function aplicarRespostasInicio(){
+      var onb=estado.onboarding;
+      estado.uso="dois";
+      if(!estado.diasEstudo||!estado.diasEstudo.length||
+         estado.diasEstudo.length!==(onb.diasSemana||5))
+        estado.diasEstudo=diasDaSemanaPorQuantidade(onb.diasSemana||5);
+      estado.metaDia=metaQuestoesPorTempo(onb.tempoDiaMin||60);
+      estado.metaMinima=Math.min(5,estado.metaDia);
+      onb.questoesDia=estado.metaDia;
+      var d=descobertaAtual();
+      d.perguntas.prova=true;d.perguntas.tempo=true;
+      d.perguntas.qtd=true;
+      var grade=montarGradePersonalizada();
+      estado.grade=grade;estado.gradePendente=null;
+      aplicarGradeAoPlano(grade);
+      var hoje=materiasHojeGrade();
+      if(hoje.length)garantirPassoDia().materiaNome=hoje[0].nome;
+      atualizarTopo();montarMenus();salvarEstadoAgora();
+      if(telaAtual==="treinar")RENDER.treinar();
+    }
+    function renderInicioContaNova(){
+      var caixa=document.getElementById("onbCaixa");
+      caixa.dataset.modo="inicio";
+      var onb=estado.onboarding;
+      var perguntas=perguntasInicio();
+      var passo=Math.max(0,Math.min(6,onb.inicioPasso||0));
+      /* Retoma na primeira pergunta sem resposta. */
+      for(var i=0;i<perguntas.length;i++){
+        if(!inicioPassoValido(perguntas[i])&&passo>i){passo=i;break;}
+      }
+      onb.inicioPasso=passo;
+      if(passo>=perguntas.length){renderApresentacaoDiagnostico(caixa);return;}
+      var perg=perguntas[passo];
+      var escolhida=respostaInicio(perg);
+      var opcaoEscolhida=perg.opcoes.filter(function(o){
+        return o.valor===escolhida;})[0];
+      var pct=Math.round((passo+1)/perguntas.length*100);
+      var gradeVisual=(perg.id==="tempo");
+      var corpo=perg.id==="dias"?
+        '<div class="onb-dias" role="group" aria-label="Dias da semana que você consegue estudar">'+
+        DIAS_SEMANA.map(function(d){
+          var ativo=estado.diasEstudo.indexOf(d)>=0&&
+            onb.diasSemana>0;
+          return '<button type="button" class="onb-dia'+
+            (ativo?" ativo":"")+'" data-inicio-dia="'+d+
+            '" aria-pressed="'+ativo+'">'+d+
+            (ativo?" ✓":"")+'</button>';
+        }).join("")+'</div>'+
+        '<p class="onb-data-nota" role="status">'+
+        (onb.diasSemana?
+          (onb.diasSemana===1?"1 dia por semana: ":
+            onb.diasSemana+" dias por semana: ")+
+          textoDiasResumo(estado.diasEstudo)+
+          (onb.diasSemana===7?
+            ". Sem folga: cada dia fica leve.":
+            ". Dia de descanso não quebra sequência e falta não vira dívida."):
+          "Toque nos dias que você consegue estudar.")+'</p>':
+        '<div class="'+(gradeVisual?"inicio-grade":"onb-opcoes")+
+        '" role="group" aria-label="'+esc(perg.titulo)+'">'+
+        perg.opcoes.map(function(o){
+          var sel=o.valor===escolhida;
+          return '<button type="button" class="onb-opcao'+
+            (sel?" selecionada":"")+'" data-inicio-opcao="'+
+            esc(o.valor)+'" aria-pressed="'+sel+'">'+
+            '<span class="selo onb-selo">'+ic(o.icone)+'</span>'+
+            '<span class="onb-opcao-texto"><b>'+esc(o.rotulo)+'</b>'+
+            '<span>'+esc(o.sub)+'</span>'+(o.visual||"")+'</span>'+
+            '<span class="onb-check" aria-hidden="true">'+
+            ic("check")+'</span></button>';
+        }).join("")+'</div>';
+      if(perg.id==="tempo"&&!inicioTempoAvancado)
+        corpo+='<button type="button" class="btn secundario" '+
+          'data-inicio="tempo-avancado" style="width:100%;margin-top:12px">'+
+          'Tenho mais tempo por dia (até 8 horas)</button>';
+      if(perg.id==="tempo"&&inicioTempoAvancado)
+        corpo+='<p class="onb-data-nota">Carga alta entra em '+
+          'blocos com pausas, para não te queimar.</p>';
+      if(perg.id==="prova"&&escolhida==="data")
+        corpo+='<div class="onb-campo-data">'+
+          '<label for="inicioProvaData">Data da prova</label>'+
+          '<input type="date" id="inicioProvaData" '+
+          'aria-label="Data da prova" min="'+chaveData(new Date())+
+          '" value="'+esc(onb.provaData||"")+'" />'+
+          '<p class="onb-data-nota" role="status">'+
+          (inicioPassoValido(perg)?
+            "Faltam "+plural(diasEntre(chaveData(new Date()),
+              onb.provaData),"dia","dias")+
+            ". A grade divide as fases até lá.":
+            "Escolha um dia de hoje para frente.")+'</p></div>';
+      caixa.innerHTML='<div class="onb-topo">'+
+        (passo>0?
+          '<button type="button" class="onb-voltar" data-inicio="voltar" aria-label="Voltar para a pergunta anterior">'+ic("voltar")+'</button>':
+          '<span class="onb-voltar-espaco" aria-hidden="true"></span>')+
+        '<div class="onb-barra" role="progressbar" aria-label="Progresso das perguntas iniciais" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="--p:'+pct+'"></i></div>'+
+        '<span class="onb-voltar-espaco" aria-hidden="true"></span></div>'+
+        '<div class="onb-mascote-linha">'+roboFlutuaHtml(perg.pose)+
+        '<p class="onb-balao" aria-live="polite">'+
+        '<span class="onb-fala">'+
+        esc(opcaoEscolhida?opcaoEscolhida.fala:perg.fala)+
+        '</span></p></div>'+
+        '<div class="onb-pergunta-card">'+
+        '<p class="grade-etapa">Pergunta '+(passo+1)+' de '+
+        perguntas.length+'</p>'+
+        '<h2 id="onbTitulo" tabindex="-1">'+esc(perg.titulo)+'</h2>'+
+        '<p class="onb-sub">'+esc(perg.id==="dias"&&
+          onb.diasSemana===7?
+          "Sem dia de folga, eu deixo cada dia leve. Falta não vira dívida.":
+          perg.sub)+'</p>'+corpo+'</div>'+
+        '<div class="onb-rodape"><button type="button" class="btn onb-continuar" data-inicio="continuar"'+
+        (inicioPassoValido(perg)?"":" disabled")+'>Continuar'+
+        ic("seta")+'</button></div>';
+      var fundo=document.getElementById("onbFundo");
+      if(fundo)fundo.scrollTop=0;
+      caixa.scrollTop=0;
+      reaplicarAjustesEditor();
+      var titulo=document.getElementById("onbTitulo");
+      if(titulo)titulo.focus({preventScroll:true});
+    }
+    function renderApresentacaoDiagnostico(caixa){
+      caixa=caixa||document.getElementById("onbCaixa");
+      caixa.dataset.modo="inicio";
+      var onb=estado.onboarding;
+      var diag=descobertaAtual().diagnostico;
+      var feitas=diag.respostas.length;
+      var faltam=Math.max(0,10-feitas);
+      var grade=gradeAtual();
+      var pp=grade&&grade.planoProva;
+      caixa.innerHTML='<div class="onb-topo">'+
+        '<span class="onb-voltar-espaco" aria-hidden="true"></span>'+
+        '<div class="onb-barra" role="progressbar" aria-label="Perguntas iniciais concluídas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i style="--p:100"></i></div>'+
+        '<span class="onb-voltar-espaco" aria-hidden="true"></span></div>'+
+        '<div class="inicio-apresentacao">'+
+        mascote("acenando","Kitsu acenando, apresentando as questões do diagnóstico","onb-mascote-grande")+
+        '<h2 id="onbTitulo" tabindex="-1">Agora, o Kitsu quer te conhecer</h2>'+
+        '<p class="inicio-fala">'+(feitas?
+          "Você parou no meio e nada se perdeu: faltam "+faltam+
+          " questões. Pode errar sem problema — sua grade nasce "+
+          "pronta na hora.":
+          "10 questões pra eu conhecer seu nível e montar sua "+
+          "grade personalizada. Pode errar sem problema: ela "+
+          "nasce pronta na hora. Pra mudar depois: Ajustar meu "+
+          "plano, na tela inicial.")+'</p>'+
+        '<div class="inicio-resumo">'+
+        '<span>'+esc(estado.concurso)+" · "+esc(estado.banca)+'</span>'+
+        '<span>'+(onb.diasSemana||5)+' dias por semana</span>'+
+        '<span>'+esc(textoTempoDia(onb.tempoDiaMin||60))+' por dia</span>'+
+        '<span>Meta de '+estado.metaDia+' questões/dia</span>'+
+        (pp?'<span>Fase: '+esc(pp.fases.filter(function(f){
+          return f.id===pp.faseAtual;})[0].nome)+'</span>':"")+
+        '</div>'+
+        '<p class="onb-sub">Questões reais do '+
+        esc(estado.concurso)+'. Fechou no meio? Retoma de onde parou.</p></div>'+
+        '<div class="onb-rodape">'+
+        '<button type="button" class="btn onb-continuar" data-inicio="diagnostico">'+
+        ic("play")+(feitas?
+          "Continuar as questões · faltam "+faltam:
+          "Começar as 10 questões")+'</button>'+
+        (feitas?"":'<button type="button" class="btn secundario onb-continuar" data-inicio="voltar-perguntas">Voltar e corrigir as respostas</button>')+
+        '</div>';
+      var fundo=document.getElementById("onbFundo");
+      if(fundo)fundo.scrollTop=0;
+      caixa.scrollTop=0;
+      reaplicarAjustesEditor();
+      var titulo=document.getElementById("onbTitulo");
+      if(titulo)titulo.focus({preventScroll:true});
+    }
+    function abrirInicioContaNova(){
+      boasVindasMostrada=true;
+      document.getElementById("onbFundo").classList.add("aberto");
+      atualizarCenarioAnimacao();
+      renderInicioContaNova();
     }
     function onbEscolhida(perg){
       if(perg.id==="prova")return onbRespostas.provaTipo||null;
@@ -21431,6 +22394,7 @@
     }
     function renderOnboarding(){
       var caixa=document.getElementById("onbCaixa");
+      caixa.dataset.modo="onboarding";
       if(onbIntro){
         caixa.innerHTML='<div class="onb-topo"><span class="onb-voltar-espaco" aria-hidden="true"></span>'+
           '<div class="onb-barra" role="progressbar" aria-label="Progresso dos primeiros passos" '+
@@ -21519,6 +22483,12 @@
     /* Data da prova: atualizar sem remontar a tela, para não perder
        o foco do campo enquanto a pessoa escolhe o dia. */
     document.addEventListener("change",function(e){
+      if(e.target&&e.target.id==="inicioProvaData"){
+        estado.onboarding.provaTipo="data";
+        estado.onboarding.provaData=e.target.value;
+        salvarEstadoAgora();renderInicioContaNova();
+        return;
+      }
       if(!e.target||e.target.id!=="onbProvaData")return;
       onbRespostas.provaData=e.target.value;
       var perg=perguntasOnboarding()[onbPasso];
@@ -21566,7 +22536,17 @@
         trava:r.trava||"",cebraspe:r.cebraspe||"",
         formatoVisto:r.cebraspe!=="nunca-fiz",
         ajudaVistas:r.trava!==anterior.trava?0:(anterior.ajudaVistas||0),
-        tutorialVisto:anterior.tutorialVisto===true};
+        tutorialVisto:anterior.tutorialVisto===true,
+        concursoId:anterior.concursoId||trilha.id,
+        diasSemana:anterior.diasSemana||estado.diasEstudo.length,
+        questoesDia:anterior.questoesDia||estado.metaDia,
+        tempoDiaMin:anterior.tempoDiaMin||0,
+        experiencia:anterior.experiencia||"",
+        provaHorizonteMeses:anterior.provaHorizonteMeses||0,
+        inicioPasso:anterior.inicioPasso||0,
+        inicioPendente:false,
+        tutorialAposInicio:!!anterior.tutorialAposInicio,
+        gradeOcultaInicial:anterior.gradeOcultaInicial===true};
       if(materia){
         if(estado.planoMaterias.indexOf(materia.nome)<0)
           estado.planoMaterias.push(materia.nome);
@@ -21704,7 +22684,9 @@
     document.addEventListener("keydown",function(e){
       var onb=document.getElementById("onbFundo");
       if(onb.classList.contains("aberto")){
-        if(e.key==="Escape")pularOnboarding();
+        if(e.key==="Escape"&&
+           document.getElementById("onbCaixa").dataset.modo!=="inicio")
+          pularOnboarding();
         else if(e.key==="Tab")prenderFoco(document.getElementById("onbCaixa"),e);
         return;
       }
@@ -21722,8 +22704,9 @@
         return;
       }
       if(login.classList.contains("aberta")){
-        /* Sem ter entrado, não há para onde escapar: o login é a porta. */
-        if(e.key==="Escape"&&contaEntrada)fecharLogin();
+        /* Sem conta liberada, não há para onde escapar: o
+           login é a porta. Marca local antiga não fecha o login. */
+        if(e.key==="Escape"&&entradaContaLiberada())fecharLogin();
         else if(e.key==="Tab")prenderFoco(login,e);
         return;
       }
@@ -22335,6 +23318,7 @@
       ultimoRespondidasHoje=estado.respondidasHoje;
       var selo=document.getElementById("seloExemplo");
       if(selo)selo.textContent=MODO_AMIGO?"":
+        PREVIA_INICIO?"Prévia do Joaquim · conta simulada":
         contaRealAtiva()?"Conta real ligada":
         estado.dadosExemplo?
         "Demonstração · números de exemplo":"Demonstração";
@@ -22944,25 +23928,14 @@
        palavras simples e botão que diz o que acontece. */
     var DIAS_NOMES_GRADE={Seg:"Segunda",Ter:"Terça",Qua:"Quarta",
       Qui:"Quinta",Sex:"Sexta",Sáb:"Sábado",Dom:"Domingo"};
-    var APELIDOS_MATERIA={
-      "Língua Portuguesa":"Português",
-      "Ética na Administração Pública":"Ética",
-      "Direito Constitucional":"Constitucional",
-      "Direito Administrativo":"Administrativo",
-      "Informática":"Informática",
-      "Raciocínio Lógico-Matemático":"Lógico",
-      "Direito Previdenciário / Seguridade Social":"Previdenciário",
-      "Regime Jurídico Único":"Regime Jurídico",
-      "Atualidades":"Atualidades",
-      "Atendimento ao Público":"Atendimento",
-      "Ética e Cidadania":"Ética e Cidadania",
-      "Administração":"Administração",
-      "Administração Pública":"Adm. Pública",
-      "Direito do Consumidor":"Consumidor",
-      "Saúde e Segurança no Trabalho":"Saúde e Segurança"};
+    /* Nome de matéria sempre inteiro (regra do Joaquim):
+       nada de "Administrativo + Lógico" ou "Previdenciário,
+       Constitucional" cortando o nome na grade, no plano de
+       hoje ou no resultado. Quem chama apelidoMateria recebe
+       o nome completo e o texto quebra de linha se precisar. */
     function apelidoMateria(m){
       if(!m)return "";
-      return APELIDOS_MATERIA[m.nome]||nomeCurtoMateria(m);
+      return m.nome||nomeCurtoMateria(m);
     }
     function nomeModoGrade(modo){
       return {foco:"A mesma matéria a semana inteira",
@@ -22984,6 +23957,43 @@
          d.getUTCMonth()!==+m[2]-1||
          d.getUTCDate()!==+m[3])return null;
       return v;
+    }
+    function sanitizarPlanoProva(bruto,listaValida){
+      if(!bruto||typeof bruto!=="object"||Array.isArray(bruto))
+        return null;
+      var fases=Array.isArray(bruto.fases)?bruto.fases.slice(0,4)
+        .filter(function(f){return f&&typeof f.nome==="string";})
+        .map(function(f){
+          /* Fase da grade mora no futuro: dataValida rejeita
+             data futura e apagava o fim da fase e o começo
+             da próxima ("Base ... a" / "a partir de ."). */
+          return {id:textoLimpo(f.id,40)||"",nome:textoLimpo(f.nome,120),
+            inicio:dataFuturaValida(f.inicio)||"",
+            fim:dataFuturaValida(f.fim)||"",
+            descricao:textoLimpo(f.descricao,400)||""};}):[];
+      if(!fases.length)return null;
+      return {versao:1,
+        tempoDiaMin:[30,60,120,180,240,360,480]
+          .indexOf(bruto.tempoDiaMin)>=0?bruto.tempoDiaMin:60,
+        metaQuestoes:Math.max(1,Math.min(500,
+          numLimpo(bruto.metaQuestoes,500)||20)),
+        diasSemana:Math.max(1,Math.min(7,
+          numLimpo(bruto.diasSemana,7)||5)),
+        experiencia:["nunca","pouco","meses"]
+          .indexOf(bruto.experiencia)>=0?bruto.experiencia:"",
+        dataAlvo:dataFuturaValida(bruto.dataAlvo)||"",
+        estimada:bruto.estimada===true,
+        semanasAteProva:numLimpo(bruto.semanasAteProva,520)||0,
+        horasTotais:numLimpo(bruto.horasTotais,100000)||0,
+        faseAtual:textoLimpo(bruto.faseAtual,40)||fases[0].id,
+        fases:fases,
+        simuladoACadaDias:Math.max(1,Math.min(90,
+          numLimpo(bruto.simuladoACadaDias,90)||14)),
+        revisaoTeto:Math.max(1,Math.min(40,
+          numLimpo(bruto.revisaoTeto,40)||8)),
+        prioridades:listaValida(bruto.prioridades,15),
+        cortadas:listaValida(bruto.cortadas,15),
+        motivo:textoLimpo(bruto.motivo,800)||""};
     }
     function sanitizarGrade(bruto){
       if(!bruto||typeof bruto!=="object"||Array.isArray(bruto))
@@ -23031,6 +24041,7 @@
         duracao:["sempre","esta-semana","mes-foco","mes-rodizio"]
           .indexOf(bruto.duracao)>=0?bruto.duracao:"sempre",
         semanasMes:listaValida(bruto.semanasMes,4),
+        planoProva:sanitizarPlanoProva(bruto.planoProva,listaValida),
         fimEm:dataFuturaValida(bruto.fimEm),
         anterior:bruto.anterior?sanitizarGrade(bruto.anterior):null,
         criadaEm:dataValida(bruto.criadaEm,true)};
@@ -23052,7 +24063,7 @@
     function descobertaPadrao(feito){
       return {diagnosticoFeito:!!feito,nivel:{},
         perguntas:feito?{prova:true,tempo:true,qtd:true}:{},
-        adiarAte:""};
+        adiarAte:"",diagnostico:{qids:[],respostas:[]}};
     }
     function sanitizarDescoberta(bruto){
       /* Sem o campo (progresso de antes desta mudança): quem já
@@ -23075,15 +24086,36 @@
       if(bruto.perguntas&&typeof bruto.perguntas==="object")
         ["prova","tempo","qtd"].forEach(function(k){
           if(bruto.perguntas[k]===true)perguntas[k]=true;});
+      var diagBruto=(bruto.diagnostico&&
+        typeof bruto.diagnostico==="object"&&
+        !Array.isArray(bruto.diagnostico))?bruto.diagnostico:{};
+      var diagQids=Array.isArray(diagBruto.qids)?
+        diagBruto.qids.filter(function(qid,i,lista){
+          return typeof qid==="string"&&questaoPorId(qid)&&
+            lista.indexOf(qid)===i;}).slice(0,10):[];
+      var diagRespostas=Array.isArray(diagBruto.respostas)?
+        diagBruto.respostas.filter(function(r,i,lista){
+          return r&&typeof r.qid==="string"&&
+            diagQids.indexOf(r.qid)>=0&&
+            typeof r.materia==="string"&&
+            lista.findIndex(function(x){return x&&x.qid===r.qid;})===i;
+        }).slice(0,10).map(function(r){
+          return {qid:r.qid,materia:r.materia,
+            acertou:r.acertou===true};}):[];
       return {diagnosticoFeito:bruto.diagnosticoFeito===true,
         nivel:nivel,perguntas:perguntas,
-        adiarAte:dataValida(bruto.adiarAte,true)||""};
+        adiarAte:dataValida(bruto.adiarAte,true)||"",
+        diagnostico:{qids:diagQids,respostas:diagRespostas}};
     }
     function descobertaAtual(){
       if(!estado.descoberta||typeof estado.descoberta!=="object")
         estado.descoberta=descobertaPadrao(true);
       if(!estado.descoberta.perguntas)estado.descoberta.perguntas={};
       if(!estado.descoberta.nivel)estado.descoberta.nivel={};
+      if(!estado.descoberta.diagnostico||
+         !Array.isArray(estado.descoberta.diagnostico.qids)||
+         !Array.isArray(estado.descoberta.diagnostico.respostas))
+        estado.descoberta.diagnostico={qids:[],respostas:[]};
       return estado.descoberta;
     }
     function sanitizarCfgQuestoes(bruto){
@@ -23467,7 +24499,11 @@
     /* Revisão com teto: no máximo 40% da meta do dia, para o
        dia não virar só revisão. O resto espera, sem dívida. */
     function tetoRevisaoDia(){
-      return Math.max(2,Math.round((estado.metaDia||40)*0.4));
+      var grade=gradeAtual();
+      var tetoPlano=grade&&grade.planoProva?
+        grade.planoProva.revisaoTeto:20;
+      return Math.max(2,Math.min(tetoPlano,
+        Math.round((estado.metaDia||40)*0.4)));
     }
     function materiaParadaInfo(){
       var grade=gradeAtual();
@@ -23898,7 +24934,21 @@
         "Escolha por quanto tempo este plano vale. Depois é só salvar.";
       var corpo=etapa==="inicio"?
         '<div class="onb-opcoes grade-inicio-opcoes" role="group" aria-label="Ajustar meu plano">'+
-          gradeInicioHtml(gradeFluxo.inicioEscolha)+'</div>':
+          gradeInicioHtml(gradeFluxo.inicioEscolha)+'</div>'+
+        (config?
+          '<p class="onb-grupo-rotulo">Quanto tempo por dia?</p>'+
+          '<div class="grade-seg" role="group" aria-label="Tempo de estudo por dia">'+
+          [30,60,120,180,240,360,480].map(function(t){
+            return '<button type="button" data-grade-tempo="'+t+
+              '" aria-pressed="'+
+              ((estado.onboarding.tempoDiaMin||60)===t)+'">'+
+              esc(textoTempoDia(t))+'</button>';
+          }).join("")+'</div>'+
+          '<p class="grade-nota">Meta de hoje: <b>'+
+          metaQuestoesPorTempo(estado.onboarding.tempoDiaMin||60)+
+          ' questões por dia</b>. Tocar no tempo já ajusta a meta; '+
+          'Continuar em Recomendado recalcula a grade até a prova '+
+          'sem apagar seu progresso.</p>':""):
         etapa==="jeito"?
           gradeJeitosHtml(gradeFluxo.jeitoEscolha,"data-grade-jeito"):
         etapa==="materias"?gradeMateriasHtml(r):
@@ -23997,7 +25047,12 @@
        Configurações, sem apagar progresso. Vale hoje se o
        dia não começou; se já estudou, vale amanhã. */
     function aplicarRecomendadoConfig(){
-      var resultado=salvarGrade(gradeRecomendada());
+      var personalizada=estado.onboarding&&
+        estado.onboarding.tempoDiaMin?
+        montarGradePersonalizada():null;
+      if(personalizada)
+        estado.metaDia=personalizada.planoProva.metaQuestoes;
+      var resultado=salvarGrade(personalizada||gradeRecomendada());
       if(!resultado){
         avisar("Não consegui montar o plano recomendado agora. Toque em Montar meu plano para escolher as matérias.");
         return;
@@ -24044,6 +25099,9 @@
         renderOnboarding();
         return;
       }
+      if(estado.onboarding&&estado.onboarding.tempoDiaMin)
+        grade.planoProva=montarGradePersonalizada().planoProva;
+      var coberturaCurta=grade.materias.length<4;
       var resultado=salvarGrade(grade);
       /* Quem só filtrava e montou a grade agora tem os dois:
          plano guiado e filtro livre. */
@@ -24059,6 +25117,10 @@
           ". Seu progresso continua como estava.","checkCirculo");
       else
         avisar("Grade salva. Como você já estudou hoje, ela vale a partir de amanhã — o dia de hoje continua como estava.","calendario");
+      if(coberturaCurta)
+        setTimeout(function(){
+          avisar("Atenção: com poucas matérias na grade, a cobertura da prova fica menor. Se foi de propósito, tudo bem; dá para voltar em Ajustar meu plano quando quiser.","alerta");
+        },900);
     }
     /* Atualiza os chips dos dias e as matérias do dia aberto,
        sem redesenhar a tela nem mexer na rolagem. */
@@ -24253,6 +25315,17 @@
             "gradeContinuarBtn");
           if(continuar)continuar.disabled=!gradeEtapaValida();
         }
+        return true;
+      }
+      var tempoBtn=e.target.closest("[data-grade-tempo]");
+      if(tempoBtn){
+        var tempoNovo=Number(tempoBtn.getAttribute("data-grade-tempo"));
+        estado.onboarding.tempoDiaMin=tempoNovo;
+        estado.onboarding.questoesDia=metaQuestoesPorTempo(tempoNovo);
+        estado.metaDia=estado.onboarding.questoesDia;
+        estado.metaMinima=Math.min(5,estado.metaDia);
+        agendarSalvar();atualizarTopo();
+        renderGradeFluxo(true);
         return true;
       }
       var segBtn=e.target.closest("[data-grade-seg]");
@@ -24630,14 +25703,310 @@
         'data-acao="convite-plano">'+ic("camadas")+
         'Ver como montar meu plano</button></section>';
     }
-    function gradeRecomendada(){
+    function gradeRecomendada(diasEstudo){
       var materias=materiasSugeridasGrade();
       return {modo:"duas",materias:materias,
         semana:montarSemanaSugerida("duas",materias,
+          diasEstudo&&diasEstudo.length?diasEstudo:
           ["Seg","Ter","Qua","Qui","Sex","Sáb"]),
         focoMateria:"",focoTempo:"semana",
         focoEstilo:"manutencao",origemEscolha:"nao-sei",
         duracao:"sempre",semanasMes:[]};
+    }
+    /* ===== Grade personalizada até a prova =====
+       Motor honesto: peso das matérias no edital/banco real,
+       nível do diagnóstico, dias, tempo por dia, experiência
+       e tempo até a prova. Pouco tempo prioriza o que mais
+       cai e corta com honestidade; muito tempo aprofunda sem
+       repetir à toa. Falta não vira dívida: a semana repete e
+       a fila anda. Recalcula quando a fase muda, sem apagar
+       progresso. Não promete aprovação: é plano forte e
+       ajustável pelo desempenho real. */
+    function metaQuestoesPorTempo(tempoMin){
+      return {30:10,60:20,120:40,180:60,240:80,360:120,
+        480:160}[tempoMin]||20;
+    }
+    function textoTempoDia(tempoMin){
+      return tempoMin===30?"30 minutos":tempoMin===60?"1 hora":
+        (tempoMin/60)+" horas";
+    }
+    function diasDaSemanaPorQuantidade(qtd){
+      return {1:["Seg"],2:["Seg","Qui"],3:["Seg","Qua","Sex"],
+        4:["Seg","Ter","Qui","Sex"],
+        5:["Seg","Ter","Qua","Qui","Sex"],
+        6:["Seg","Ter","Qua","Qui","Sex","Sáb"],
+        7:DIAS_SEMANA.slice()}[qtd]||
+        ["Seg","Ter","Qua","Qui","Sex"];
+    }
+    function dataAlvoProva(onb){
+      onb=onb||estado.onboarding||{};
+      if((onb.provaTipo==="data"||onb.provaTipo==="horizonte")&&
+         dataProvaValida(onb.provaData))return onb.provaData;
+      var d=new Date();d.setMonth(d.getMonth()+6);
+      return chaveData(d);
+    }
+    function montarGradePersonalizada(opcoes){
+      opcoes=opcoes||{};
+      var onb=estado.onboarding||{};
+      var diasSemana=opcoes.diasSemana||onb.diasSemana||
+        (estado.diasEstudo||[]).length||5;
+      var tempoMin=opcoes.tempoDiaMin||onb.tempoDiaMin||60;
+      var experiencia=opcoes.experiencia||onb.experiencia||"pouco";
+      var dataAlvo=opcoes.dataAlvo||dataAlvoProva(onb);
+      var estimada=opcoes.estimada!==undefined?!!opcoes.estimada:
+        onb.provaTipo!=="data";
+      var diasAte=opcoes.diasAteProva!==undefined?
+        opcoes.diasAteProva:
+        Math.max(7,diasEntre(chaveData(new Date()),dataAlvo));
+      diasAte=Math.max(7,diasAte);
+      var semanas=Math.max(1,Math.ceil(diasAte/7));
+      var horasTotais=Math.round(
+        diasSemana*(tempoMin/60)*semanas);
+      var meta=metaQuestoesPorTempo(tempoMin);
+      var nivel=opcoes.nivel||descobertaAtual().nivel||{};
+      var principais=materiasSugeridasGrade()
+        .map(materiaPorNome).filter(Boolean);
+      var candidatas=principais.slice();
+      if(tempoMin>=240&&semanas>=12){
+        materiasDoPlano().forEach(function(m){
+          if(candidatas.indexOf(m)<0&&questoesDaMateria(m).length)
+            candidatas.push(m);
+        });
+      }
+      function pontuacao(m){
+        var peso={"Muito alto":5,"Alto":4,"Médio":2.5,
+          "Baixo":1}[m.peso]||2;
+        var nv=nivel[m.nome];
+        var fraqueza=nv&&nv.total?(1-nv.acertos/nv.total)*3:
+          experiencia==="nunca"?0.5:0;
+        var estoque=Math.min(questoesDaMateria(m).length,200)/200;
+        return peso+fraqueza+estoque;
+      }
+      candidatas.sort(function(a,b){
+        return pontuacao(b)-pontuacao(a);});
+      var tetoMaterias=horasTotais<25||(semanas<=4&&tempoMin<=60)?4:
+        horasTotais<60?5:candidatas.length;
+      var escolhidas=candidatas.slice(0,
+        Math.max(3,Math.min(tetoMaterias,candidatas.length)));
+      var cortadas=candidatas.slice(escolhidas.length)
+        .map(function(m){return m.nome;});
+      var porDia=tempoMin<=30?1:tempoMin<=120?2:3;
+      /* Dias que a pessoa tocou mandam (inclusive 1 dia só
+         no domingo); a quantidade só monta quando não há
+         escolha guardada do mesmo tamanho. */
+      var diasLista=!opcoes.diasSemana&&estado.diasEstudo&&
+        estado.diasEstudo.length===diasSemana?
+        estado.diasEstudo.slice():
+        diasDaSemanaPorQuantidade(diasSemana);
+      var slots=diasLista.length*porDia;
+      var somaPontos=escolhidas.reduce(function(t,m){
+        return t+pontuacao(m);},0)||1;
+      var cotas=escolhidas.map(function(m){
+        return {nome:m.nome,pontos:pontuacao(m),
+          qtd:Math.max(slots>=escolhidas.length?1:0,
+            Math.round(slots*pontuacao(m)/somaPontos))};
+      });
+      var totalCotas=cotas.reduce(function(t,c){return t+c.qtd;},0);
+      var guarda=0;
+      while(totalCotas>slots&&guarda++<100){
+        var maior=cotas.slice().sort(function(a,b){
+          return b.qtd-a.qtd||a.pontos-b.pontos;})[0];
+        if(maior.qtd<=1)break;maior.qtd--;totalCotas--;
+      }
+      guarda=0;
+      while(totalCotas<slots&&guarda++<100){
+        var menor=cotas.slice().sort(function(a,b){
+          return (a.qtd/a.pontos)-(b.qtd/b.pontos);})[0];
+        menor.qtd++;totalCotas++;
+      }
+      var restantes={};
+      cotas.forEach(function(c){restantes[c.nome]=c.qtd;});
+      var semana=semanaVaziaGrade();
+      diasLista.forEach(function(dia){
+        var doDia=[];
+        for(var k=0;k<porDia;k++){
+          var melhorNome=null,melhorValor=-1;
+          cotas.forEach(function(c){
+            if(restantes[c.nome]<=0)return;
+            if(doDia.indexOf(c.nome)>=0)return;
+            var valor=restantes[c.nome]*10+c.pontos;
+            if(valor>melhorValor){
+              melhorValor=valor;melhorNome=c.nome;}
+          });
+          if(!melhorNome)break;
+          doDia.push(melhorNome);restantes[melhorNome]--;
+        }
+        semana[dia]=doDia;
+      });
+      var faseAtual=semanas<=3?"reta-final":
+        semanas<=8?"revisoes-simulados":
+        semanas<=16||experiencia==="meses"?"aprofundar":"base";
+      var proporcoes=semanas<=4?
+        [["revisoes-simulados",0.5],["reta-final",0.5]]:
+        semanas<=8?
+        [["aprofundar",0.4],["revisoes-simulados",0.35],
+         ["reta-final",0.25]]:
+        experiencia==="meses"?
+        [["base",0.2],["aprofundar",0.4],
+         ["revisoes-simulados",0.25],["reta-final",0.15]]:
+        [["base",0.4],["aprofundar",0.3],
+         ["revisoes-simulados",0.2],["reta-final",0.1]];
+      var nomesFases={base:"Base: teoria curta + questões",
+        aprofundar:"Aprofundar os pontos fracos",
+        "revisoes-simulados":"Revisões e simulados",
+        "reta-final":"Reta final: revisão e prova de verdade"};
+      var descFases={
+        base:"Conteúdo novo em pedaços curtos, questão logo depois. Sem teoria escrita aqui, usa questão real e resolução, sem fingir.",
+        aprofundar:"Mais tempo onde o diagnóstico e os erros mostram fraqueza, sem largar o que mais cai.",
+        "revisoes-simulados":"Revisão espaçada de 1, 7 e 30 dias com teto por dia, e simulado periódico no formato da banca.",
+        "reta-final":"Pouco conteúdo novo: revisão dos erros, simulado completo e descanso antes da prova."};
+      var cursor=new Date();cursor.setHours(0,0,0,0);
+      var fases=proporcoes.map(function(par,i){
+        var inicio=chaveData(cursor);
+        var duracao=i===proporcoes.length-1?
+          Math.max(1,diasEntre(inicio,dataAlvo)):
+          Math.max(1,Math.round(diasAte*par[1]));
+        cursor.setDate(cursor.getDate()+duracao);
+        return {id:par[0],nome:nomesFases[par[0]],
+          inicio:inicio,fim:chaveData(cursor),
+          descricao:descFases[par[0]]};
+      });
+      var simuladoACadaDias=semanas<=8?7:semanas<=16?14:30;
+      var revisaoTeto=tempoMin<=30?5:tempoMin<=60?8:
+        tempoMin<=120?12:15;
+      var prioridades=escolhidas.map(function(m){return m.nome;});
+      var motivo="Ordem pelo peso na prova"+
+        (Object.keys(nivel).length?
+          " e pelo seu diagnóstico":"")+
+        ": "+prioridades.slice(0,3).map(function(nome){
+          var m=materiaPorNome(nome);
+          return m?apelidoMateria(m):nome;}).join(", ")+
+        " vêm mais vezes na semana."+
+        (cortadas.length?
+          " Com esse tempo até a prova, "+
+          cortadas.map(function(nome){
+            var m=materiaPorNome(nome);
+            return m?apelidoMateria(m):nome;}).join(", ")+
+          " fica para depois, em vez de fingir que cabe tudo.":"");
+      return {modo:porDia===1?"uma":"duas",materias:prioridades,
+        semana:semana,focoMateria:"",focoTempo:"semana",
+        focoEstilo:"manutencao",origemEscolha:"nao-sei",
+        duracao:"sempre",semanasMes:[],
+        planoProva:{versao:1,tempoDiaMin:tempoMin,
+          metaQuestoes:meta,diasSemana:diasSemana,
+          experiencia:experiencia,dataAlvo:dataAlvo,
+          estimada:estimada,semanasAteProva:semanas,
+          horasTotais:horasTotais,faseAtual:faseAtual,
+          fases:fases,simuladoACadaDias:simuladoACadaDias,
+          revisaoTeto:revisaoTeto,prioridades:prioridades,
+          cortadas:cortadas,motivo:motivo}};
+    }
+    /* Grade até a prova, resumida de verdade (18/12, pedido do
+       Joaquim): na inicial é um card comprido e recolhido, só
+       no começo — setinha abre o resumo curto, Ocultar tira da
+       inicial e o Kitsu avisa onde ficou. Em Progresso ela
+       mora sempre, aberta e organizada, com Mudar minha grade.
+       Nada de textão no celular nem no computador. */
+    var gradeInicialAberta=false;
+    /* Grade salva antes da correção das datas futuras ficou
+       com fase sem fim e próxima fase sem começo. Cura uma
+       vez, só as datas das fases e a data-alvo, sem tocar
+       semana, matérias, meta nem progresso. */
+    function curarDatasPlanoProva(grade){
+      var pp=grade&&grade.planoProva;
+      if(!pp||!pp.fases||!pp.fases.length)return pp;
+      var quebrada=!pp.dataAlvo||pp.fases.some(function(f){
+        return !f.inicio||!f.fim;});
+      if(!quebrada)return pp;
+      var nova=montarGradePersonalizada({
+        diasSemana:pp.diasSemana,tempoDiaMin:pp.tempoDiaMin,
+        experiencia:pp.experiencia||undefined,
+        dataAlvo:pp.dataAlvo||dataAlvoProva(estado.onboarding),
+        estimada:pp.estimada});
+      if(nova&&nova.planoProva&&nova.planoProva.fases.length){
+        pp.fases=nova.planoProva.fases;
+        pp.dataAlvo=nova.planoProva.dataAlvo;
+        if(!pp.fases.some(function(f){
+             return f.id===pp.faseAtual;}))
+          pp.faseAtual=nova.planoProva.faseAtual;
+        agendarSalvar();
+      }
+      return pp;
+    }
+    function resumoPlanoProvaHtml(onde){
+      var grade=gradeAtual();
+      var pp=curarDatasPlanoProva(grade);
+      if(!pp)return "";
+      var emProgresso=onde==="progresso";
+      if(!emProgresso&&estado.onboarding&&
+         estado.onboarding.gradeOcultaInicial)return "";
+      var fase=pp.fases.filter(function(f){
+        return f.id===pp.faseAtual;})[0]||pp.fases[0];
+      var hoje=materiasHojeGrade().map(function(m){
+        return apelidoMateria(m);}).join(" + ")||"dia de descanso";
+      var prioridades=(pp.prioridades||[]).slice(0,3).map(
+        function(nome){
+          var m=materiaPorNome(nome);
+          return m?apelidoMateria(m):nome;}).join(", ");
+      var aberta=emProgresso||gradeInicialAberta;
+      var corpo='<div class="plano-prova-corpo"'+
+        (aberta?"":" hidden")+'>'+
+        '<p><b>Fase de agora: '+esc(fase.nome)+'.</b></p>'+
+        '<p>Matérias de hoje: <b>'+esc(hoje)+'</b> · '+
+        esc(textoDiasResumo(estado.diasEstudo))+'</p>'+
+        (prioridades?'<p>Prioridade: <b>'+esc(prioridades)+
+          '</b>'+(pp.cortadas&&pp.cortadas.length?
+            ' · o resto entra depois':'')+'</p>':"")+
+        '<p>Erro volta em <b>1, 7 e 30 dias</b> '+
+        '(revisão espaçada, máx. '+pp.revisaoTeto+'/dia) · '+
+        'simulado a cada '+pp.simuladoACadaDias+' dias.</p>'+
+        '<div class="plano-fases">'+pp.fases.map(function(f){
+          var inicio=formatarDataProva(f.inicio);
+          var fim=formatarDataProva(f.fim);
+          var periodo=inicio&&fim?inicio+" a "+fim:inicio||fim;
+          return '<div class="plano-fase'+
+            (f.id===pp.faseAtual?" atual":"")+'">'+
+            ic(f.id===pp.faseAtual?"alvo":"calendario")+
+            '<b>'+esc(f.nome.split(":")[0])+'</b>'+
+            (periodo?'<span>'+esc(periodo)+'</span>':"")+
+            '</div>';
+        }).join("")+'</div>'+
+        '<p>Foco aqui é <b>questão de prova</b>; a teoria ainda '+
+        'está crescendo.'+
+        (pp.estimada?' Sem data certa, recalcula quando ela sair.':"")+
+        (pp.tempoDiaMin>=240?' Carga alta em blocos de 50 min, com pausa.':"")+
+        ' Faltou um dia? Não vira dívida.</p>'+
+        '<div class="plano-prova-acoes">'+
+        '<button type="button" class="btn secundario" '+
+        'data-acao="mudar-grade">Mudar minha grade</button>'+
+        (emProgresso?"":'<button type="button" class="btn secundario" '+
+          'data-acao="ocultar-grade-inicial">Ocultar da tela inicial</button>')+
+        '</div></div>';
+      return '<section class="cartao plano-prova" '+
+        'aria-label="Sua grade até a prova">'+
+        '<div class="plano-prova-topo"><h3>'+
+        ic("calendarioCheck")+'Sua grade até a prova</h3>'+
+        (emProgresso?"":'<button type="button" class="plano-prova-seta" '+
+          'data-acao="alternar-grade-inicial" aria-expanded="'+aberta+'" '+
+          'aria-label="'+(aberta?"Recolher":"Abrir")+
+          ' o resumo da sua grade">'+ic("seta")+'</button>')+
+        '</div>'+
+        '<p class="plano-prova-resumo-curto"><b>'+
+        pp.metaQuestoes+' questões/dia</b> · '+
+        (pp.diasSemana===1?"1 dia por semana":
+          pp.diasSemana+" dias por semana")+' · '+
+        esc(textoTempoDia(pp.tempoDiaMin))+' por dia · fase: '+
+        esc(fase.nome.split(":")[0].toLowerCase())+'</p>'+
+        corpo+'</section>';
+    }
+    function recalcularGradeSeFaseMudou(){
+      var grade=gradeAtual();
+      if(!grade||!grade.planoProva||estado.dadosExemplo)return;
+      var nova=montarGradePersonalizada();
+      if(nova.planoProva.faseAtual!==grade.planoProva.faseAtual){
+        estado.metaDia=nova.planoProva.metaQuestoes;
+        salvarGrade(nova);
+      }
     }
     function abrirConvitePlano(){
       abrirModal('<h3>Monte seu plano diário</h3>'+
@@ -24704,15 +26073,14 @@
        disfarçado: questões misturadas das matérias que mais caem,
        para o aplicativo conhecer o nível da pessoa estudando. */
     function diagnosticoPendente(){
-      return !descobertaAtual().diagnosticoFeito&&
-        estado.stats.total.respondidas===0;
+      return inicioContaNovaPendente()||
+        (!descobertaAtual().diagnosticoFeito&&
+         estado.stats.total.respondidas===0);
     }
     function abrirEscolhaComecar(){
       var info=infoPassoDia(rotinaHojeAtual());
       var materias=info.materiasHoje&&info.materiasHoje.length?
         info.materiasHoje:(info.materia?[info.materia]:[]);
-      var nomes=materias.map(function(m){
-        return apelidoMateria(m);}).join(" + ");
       if(diagnosticoPendente()){
         abrirModal('<h3>Sua primeira sessão</h3>'+
           '<p>Para montar seu plano do seu tamanho, a primeira '+
@@ -24734,8 +26102,16 @@
         return;
       }
       var cfg=cfgQuestoesAtual();
-      abrirModal('<h3>Plano de hoje'+(nomes?": "+esc(nomes):"")+
-        '</h3>'+
+      var principalHoje=info.materia?info.materia.nome:
+        (materias[0]?materias[0].nome:"");
+      var outrasModal=materias.filter(function(m){
+        return m.nome!==principalHoje;
+      }).map(function(m){return m.nome;});
+      abrirModal('<h3>Plano de hoje'+
+        (principalHoje?": "+esc(principalHoje):"")+'</h3>'+
+        (outrasModal.length?
+          '<p>Nas questões de hoje também entram <b>'+
+          esc(listarDias(outrasModal))+'</b>.</p>':"")+
         '<p class="grade-rotulo">Quantas questões agora?</p>'+
         cfgSegHtml("qtd",[[10,"10 questões"],[20,"20 questões"],
           [40,"40 questões"]],cfg.qtd)+
@@ -24758,34 +26134,45 @@
        faltar. O resultado mede acerto por matéria e ajusta o
        plano (ver finalizarSessao). */
     function iniciarDiagnostico(){
-      var materias=materiasSugeridasGrade()
-        .map(materiaPorNome).filter(Boolean)
-        .filter(function(m){return questoesDaMateria(m).length;});
-      if(!materias.length)materias=materiasDoPlano()
-        .filter(function(m){return questoesDaMateria(m).length;});
-      var filas=materias.map(function(m){
-        return questoesNovas(questoesDaMateria(m));});
-      var qs=[],volta=0;
-      while(qs.length<10&&filas.some(function(f){return f.length;})){
-        filas.forEach(function(f){
-          if(f.length&&qs.length<10)qs.push(f.shift());});
-        if(++volta>20)break;
-      }
-      if(qs.length<5){
-        materias.forEach(function(m){
-          produzidasDaMateria(m).forEach(function(q){
-            if(qs.length<10&&qs.indexOf(q)<0)qs.push(q);});
-        });
+      var d=descobertaAtual();
+      var diag=d.diagnostico;
+      var respondidasIds=diag.respostas.map(function(r){return r.qid;});
+      var qs=diag.qids.filter(function(qid){
+        return respondidasIds.indexOf(qid)<0;
+      }).map(questaoPorId).filter(function(q){
+        return q&&!q.produzida;});
+      if(!diag.qids.length){
+        var materias=materiasSugeridasGrade()
+          .map(materiaPorNome).filter(Boolean)
+          .filter(function(m){return questoesDaMateria(m).length;});
+        if(!materias.length)materias=materiasDoPlano()
+          .filter(function(m){return questoesDaMateria(m).length;});
+        var filas=materias.map(function(m){
+          return questoesNovas(questoesDaMateria(m)
+            .filter(function(q){return !q.produzida;}));});
+        var volta=0;
+        while(qs.length<10&&filas.some(function(f){return f.length;})){
+          filas.forEach(function(f){
+            if(f.length&&qs.length<10)qs.push(f.shift());});
+          if(++volta>20)break;
+        }
+        diag.qids=qs.map(function(q){return q.qid;});
+        diag.respostas=[];
+        salvarEstadoAgora();
       }
       if(!qs.length){
-        avisar("Ainda não há questões para a primeira sessão.");
+        avisar("Ainda não há questões reais para o diagnóstico.");
         return false;
       }
-      fecharModal();
+      fecharModal();fecharOnboarding();
       return iniciarSessao(
-        "Primeira sessão · conhecendo seu nível · "+
-        plural(qs.length,"questão misturada","questões misturadas"),
-        qs,{origem:"hoje",contexto:{tipo:"diagnostico"}});
+        "Diagnóstico inicial · pode errar sem problema · questões reais do "+
+        estado.concurso,
+        qs,{origem:"hoje",contexto:{tipo:"diagnostico",
+          inicioContaNova:inicioContaNovaPendente(),
+          totalDiagnostico:diag.qids.length,
+          deslocamento:diag.respostas.length,
+          respostasAnteriores:diag.respostas.slice()}});
     }
     /* Estoque separado e já domino, na tela da matéria. */
     function estoqueMateriaHtml(m){
@@ -25022,7 +26409,7 @@
         info.feitos[0]?(info.teoriaDisp?"feito · Artigo 5º":
             "sem teoria escrita ainda · questões reais liberadas"):
           info.pulados[0]?"pulada · você já sabe a teoria":
-          info.teoriaDisp?"Artigo 5º em subtemas curtos":
+          info.teoriaDisp?TEORIA_ART5.materia+" · Artigo 5º":
           "teoria ainda não escrita · questões reais do conteúdo",
         !info.teoriaDisp?"sem questões produzidas para esta matéria":
           info.feitos[1]?"feito · questões produzidas de treino":
@@ -25070,15 +26457,33 @@
           info.pulados.some(function(p){return p;});
         titulo=diaComecou?"Continuar o plano de hoje":
           "Começar o plano de hoje";
-        var nomesHoje=(info.materiasHoje||[]).map(function(m){
-          return m.nome;}).join(" + ");
-        passoTexto=(diaComecou?"Você parou em ":"Seu plano de hoje começa em ")+
-          "<b>"+esc(nomesPassos[info.atual-1].toLowerCase())+"</b>"+
-          (nomesHoje?" de <b>"+esc(nomesHoje)+"</b>":
-           materiaNome?" de <b>"+esc(materiaNome)+"</b>":"")+
-          (info.teoriaDisp?" · Artigo 5º":info.conteudo?" · "+esc(info.conteudo):"")+
-          (diaComecou?". Um toque e você volta exatamente daí.":
-            ". Um toque e você começa daí.");
+        /* Matéria principal do passo a passo separada das
+           outras do dia: teoria/treino/correção são dela
+           (Artigo 5º é de Direito Constitucional, não das
+           três juntas); as outras entram nas questões. */
+        var outrasHoje=(info.materiasHoje||[]).filter(function(m){
+          return !info.materia||m.nome!==info.materia.nome;
+        }).map(function(m){return m.nome;});
+        if(info.atual>=4){
+          var nomesQuestoes=(info.materiasHoje||[]).map(
+            function(m){return m.nome;}).join(" + ")||materiaNome;
+          passoTexto=(diaComecou?"Você parou em ":"Seu plano de hoje começa em ")+
+            "<b>"+esc(nomesPassos[info.atual-1].toLowerCase())+"</b>"+
+            (nomesQuestoes?" de <b>"+esc(nomesQuestoes)+"</b>":"")+
+            (diaComecou?". Um toque e você volta daí.":
+              ". Um toque e você começa daí.");
+        }else{
+          passoTexto=(diaComecou?"Você parou em ":"Seu plano de hoje começa em ")+
+            "<b>"+esc(nomesPassos[info.atual-1].toLowerCase())+"</b>"+
+            (materiaNome?" de <b>"+esc(materiaNome)+"</b>":"")+
+            (info.teoriaDisp?" · Artigo 5º":
+             info.conteudo?" · "+esc(info.conteudo):"")+"."+
+            (outrasHoje.length?
+              " Nas questões de hoje também entram <b>"+
+              esc(listarDias(outrasHoje))+"</b>.":"")+
+            (diaComecou?" Um toque e você volta daí.":
+              " Um toque e você começa daí.");
+        }
         ctaTexto=diaComecou?"Continuar":"Começar";ctaAcao="passo-dia";
         mascoteNome="lendo";mascoteAlt="Mascote de olhos fechados sorrindo, segurando um calendário roxo com check";
       }
@@ -25239,7 +26644,7 @@
          (visível aqui, sem precisar caçar nas Configurações).
          Pergunta espalhada (uma
          de cada vez) só depois que a pessoa já estudou. */
-      view.innerHTML=acaoHtml+paradaHtml+mapaHtml+portasHtml+
+      view.innerHTML=acaoHtml+paradaHtml+mapaHtml+resumoPlanoProvaHtml()+portasHtml+
         perguntaEspalhadaHtml()+offlineHtml+
         revisaoOntemHtml;
       /* A linha do caminho cresce do ponto anterior até o
@@ -25717,7 +27122,10 @@
         '<p>Sem problema sair agora. Só para você saber: '+
         (ehTeoria?
           'o subtema aberto <b>recomeça do primeiro cartão</b> quando você voltar. Os subtemas que você já terminou continuam feitos.':
-          'esta atividade <b>não fica guardada</b> e recomeça do início quando você voltar.')+'</p>'+
+          (estado.sessao&&estado.sessao.contexto&&
+           estado.sessao.contexto.tipo==="diagnostico"?
+           'suas respostas do diagnóstico <b>ficam guardadas</b> e você retoma de onde parou.':
+           'esta atividade <b>não fica guardada</b> e recomeça do início quando você voltar.'))+'</p>'+
         '<p>O que você já concluiu — passos feitos, meta de hoje e caderno de revisão — <b>continua salvo</b>, não se perde.</p>'+
         '<div class="btn-linha"><button type="button" class="btn" data-acao="fechar-modal" style="flex:1">'+
         ic("play")+'Continuar na atividade</button></div>'+
@@ -25726,10 +27134,17 @@
     }
     function encerrarAtividade(destino){
       clearInterval(relogioTimer);
+      var eraDiagnostico=estado.sessao&&estado.sessao.contexto&&
+        estado.sessao.contexto.tipo==="diagnostico";
       estado.sessao=null;
       estado.teoriaTela={subtemaId:null,cartao:0,escolha:false};
       fecharModal();
       irPara(destino||"treinar",false);
+      if(eraDiagnostico&&inicioContaNovaPendente()){
+        abrirInicioContaNova();
+        avisar("Diagnóstico pausado. Suas respostas ficaram guardadas — retome quando quiser.");
+        return;
+      }
       avisar("Atividade encerrada. Quando voltar, ela recomeça do início — seu progresso já concluído continua salvo.");
     }
     function tempoSessao(){
@@ -25906,6 +27321,14 @@
             "enunciado diferente","enunciados diferentes")+
             " de "+esc(info.materia.nome):"")+
           ', com ano, banca, cargo e gabarito conferido.</p>'+
+          '<p>Nosso foco aqui é questão de prova, com correção '+
+          'e revisão dos erros. A teoria ainda está crescendo: '+
+          'se você estuda teoria por fora, continue — aqui você '+
+          'prova se aprendeu. Estamos melhorando essa parte.</p>'+
+          '<p>Se você já estudou este conteúdo por fora, dá para '+
+          'marcar em <b>Matérias</b>, no conteúdo, em '+
+          '<b>Já domino este conteúdo</b> — a gente confere com '+
+          'questões rápidas e tira do plano se você acertar.</p>'+
           '<p>Você pode fazer as questões reais de um assunto agora, '+
           'ou continuar o passo a passo: sem teoria escrita, a revisão '+
           'com questões produzidas também não se aplica a esta matéria, '+
@@ -26232,7 +27655,7 @@
         '<div class="questao-wrap '+(ehSim?"sessao-sim":"sessao-treino")+(jaConferida?" conferida":"")+'" id="questaoWrap">'+
         '<div class="questao-topo"><button type="button" class="voltar sair-x" data-acao="sair-sessao" aria-label="'+(ehSim?"Cancelar e sair da sessão":"Sair da sessão")+'" title="'+(ehSim?"Cancelar":"Sair")+'">'+ic("x")+'</button>'+
         trilhoHtml(pctBarra,"Progresso da sessão","","","barraQuestao",pctBarraAntes)+
-        '<b>Questão '+(s.indice+1)+' de '+s.questoes.length+'</b>'+
+        '<b>Questão '+((s.contexto&&s.contexto.deslocamento||0)+s.indice+1)+' de '+((s.contexto&&s.contexto.totalDiagnostico)||s.questoes.length)+'</b>'+
         '<span class="questao-combo" id="comboQuestao"'+
         (comboAtual>=2?"":" hidden")+'>Combo x'+comboAtual+'</span>'+
         (s.relogioVisivel?
@@ -26462,6 +27885,15 @@
         resultado.pontoNovo=valePonto(q,acertou);
       }
       s.resultados[s.indice]=resultado;
+      if(s.contexto&&s.contexto.tipo==="diagnostico"&&q.qid){
+        var diagResp=descobertaAtual().diagnostico;
+        if(!diagResp.respostas.some(function(r){
+          return r.qid===q.qid;})){
+          diagResp.respostas.push({qid:q.qid,
+            materia:q.materia,acertou:acertou});
+          salvarEstadoAgora();
+        }
+      }
       if(emBranco)s.selecionada=-1;
       if(acertou){tocarSom("acerto");vibrarPadrao("acerto");}
       else if(!emBranco)tocarSom("erro");
@@ -26881,6 +28313,21 @@
       if(ctxFim.tipo==="diagnostico"&&!ehSim){
         var dFim=descobertaAtual();
         dFim.diagnosticoFeito=true;
+        (ctxFim.respostasAnteriores||[]).forEach(function(r){
+          if(!porMateria[r.materia]){
+            porMateria[r.materia]={materia:r.materia,acertos:0,total:0};
+            ordemMaterias.push(r.materia);
+          }
+          porMateria[r.materia].total++;
+          if(r.acertou)porMateria[r.materia].acertos++;
+        });
+        if(estado.ultimoResultado&&ctxFim.totalDiagnostico){
+          estado.ultimoResultado.total=ctxFim.totalDiagnostico;
+          estado.ultimoResultado.acertos=ordemMaterias.reduce(
+            function(t,nome){return t+porMateria[nome].acertos;},0);
+          estado.ultimoResultado.porMateria=
+            ordemMaterias.map(function(m){return porMateria[m];});
+        }
         var fraca=null;
         ordemMaterias.forEach(function(nome){
           var pm=porMateria[nome];
@@ -26905,7 +28352,28 @@
           }else estado.onboarding.pendenteMateria=true;
         }
         descobertaResultado={fraca:fraca,comecouHoje:comecouHoje};
-        agendarSalvar();
+        dFim.diagnostico={qids:[],respostas:[]};
+        if(ctxFim.inicioContaNova){
+          /* Grade recalculada com o nível medido, valendo hoje,
+             sem apagar progresso. Depois, plano de hoje pronto
+             na inicial e tutorial guiado uma vez. */
+          var gradeNova=montarGradePersonalizada();
+          estado.grade=gradeNova;estado.gradePendente=null;
+          aplicarGradeAoPlano(gradeNova);
+          if(fraca&&fraca.pct<1){
+            garantirPassoDia().materiaNome=fraca.nome;
+            estado.onboarding.materia=fraca.nome;
+            estado.onboarding.pendenteMateria=false;
+            descobertaResultado.comecouHoje=true;
+          }
+          estado.onboarding.feito=true;
+          estado.onboarding.inicioPendente=false;
+          estado.onboarding.inicioPasso=6;
+          estado.onboarding.tutorialAposInicio=
+            !estado.onboarding.tutorialVisto;
+          atualizarTopo();montarMenus();
+        }
+        salvarEstadoAgora();
       }
       if(ctxFim.tipo==="comprovacao"&&!ehSim){
         var passou=acertos>=(ctxFim.metaAcertos||1);
@@ -27398,19 +28866,20 @@
       var subRec=
         r.passoDia===4&&!ehSimRes?
         reacao.frase+" Você fechou os passos de hoje.":reacao.frase;
+      /* Fim das questões (18/12): uma opção só, uma palavra
+         só. Nada de dois botões levando ao mesmo começo; o
+         destino inteiro fica no aria-label. */
       var botaoFinal=
         r.passoDia===1&&!ehSimRes?
-          '<button type="button" class="btn" data-acao="avancar-teoria">'+
-            (garantirPassoDia().subtemasFeitos.length<subtemasDisponiveis().length?
-              "Avançar para o próximo conteúdo":"Avançar para a revisão de hoje")+'</button>':
+          '<button type="button" class="btn" data-acao="avancar-teoria" '+
+            'aria-label="'+(garantirPassoDia().subtemasFeitos.length<subtemasDisponiveis().length?
+              "Avançar para o próximo conteúdo":"Avançar para a revisão de hoje")+
+            '">Continuar</button>':
         r.passoDia===4&&!ehSimRes?
-          '<button type="button" class="btn" data-acao="terminar-dia">'+
-            'Terminar o dia e fechar a meta</button>':
-        (r.passoDia===0||r.passoDia)&&!ehSimRes?
-          '<button type="button" class="btn" data-ir="treinar">'+
-            (r.proximoPasso>=0&&r.proximoPasso<5?
-              "Continuar o passo a passo":"Continuar")+'</button>':
-          '<button type="button" class="btn" data-ir="treinar">Continuar estudando</button>';
+          '<button type="button" class="btn" data-acao="terminar-dia" '+
+            'aria-label="Terminar o dia e fechar a meta">Continuar</button>':
+          '<button type="button" class="btn" data-ir="treinar" '+
+            'aria-label="Continuar para a tela inicial">Continuar</button>';
       /* Descobrir estudando, no fechamento: o que o diagnóstico
          mediu, se a comprovação passou e UMA pergunta de um
          toque, na hora que ela muda algo. */
@@ -27436,7 +28905,7 @@
               materiaPorNome(fracaR.nome)||{nome:fracaR.nome}))+
             '</b>, onde você mais errou agora. O resto da semana '+
             'já está montado pelo peso das matérias — dá para '+
-            'mudar em Configurações, em Ajustar meu plano.</p>':
+            'mudar em Ajustar meu plano, na tela inicial.</p>':
             '<p style="margin-top:12px">Você foi bem em tudo. '+
             'Seu plano segue pelo peso das matérias, repetindo '+
             'toda semana.</p>')+'</section>';
@@ -27530,9 +28999,7 @@
         '<div class="resultado">'+
         placarHtml(r,tituloRec,subRec)+
         blocoDescoberta+perguntaToque+
-        '<div class="rr-acoes">'+botaoFinal+
-        '<button type="button" class="btn secundario" data-ir="treinar">'+
-        'Voltar ao início</button></div>'+blocoSim+
+        '<div class="rr-acoes">'+botaoFinal+'</div>'+blocoSim+
         (ehSimRes&&r.detalhes&&r.detalhes.length?
           '<div class="cartao" style="text-align:left;margin-bottom:22px"><h3>Correção questão por questão</h3>'+
           '<p>Toque em uma questão para ver a resolução dela. '+
@@ -27598,12 +29065,10 @@
             "Nenhuma saiu do caderno desta vez, e está tudo bem: elas continuam lá para você tentar de novo.")+
         '<div class="rr-acoes">'+
           ((r.passoDia===0||r.passoDia)?
-            '<button type="button" class="btn" data-ir="treinar">'+
-              (r.proximoPasso>=0&&r.proximoPasso<5?
-                "Continuar o passo a passo":"Continuar")+'</button>':
-            '<button type="button" class="btn" data-ir="revisao">Continuar</button>')+
-          '<button type="button" class="btn secundario" data-ir="treinar">'+
-          'Voltar ao início</button>'+
+            '<button type="button" class="btn" data-ir="treinar" '+
+              'aria-label="Continuar para a tela inicial">Continuar</button>':
+            '<button type="button" class="btn" data-ir="revisao" '+
+              'aria-label="Continuar na Revisão">Continuar</button>')+
         '</div></div>');
     }
     function embaralharSimples(a){
@@ -27781,7 +29246,7 @@
         if(comVocab)renderVocabLista();
       }
       var html=topoTela("reacao:lupa","Mascote com lupa, revisando onde errou","Revisão",
-        "Erros para rever e as palavras das questões que você não conhecia, num lugar só. Cada erro volta depois de 1, 7 e 30 dias.");
+        "Questão que você erra volta em 1 dia, depois em 7 e depois em 30. É a revisão espaçada: o tempo certo para sua memória guardar até a prova.");
       html+='<div class="revisao-areas" data-peca="revisao:areas" role="group" aria-label="Áreas da Revisão">'+
         '<button type="button" class="revisao-area-card'+(area==="erros"?" ativa":"")+'" data-peca="revisao:area-erros" data-acao="revisao-area" data-area="erros" aria-pressed="'+(area==="erros")+'">'+
         '<span class="ra-icone" data-peca="revisao:area-erros-icone">'+ic("cadernoRevisao").replace("<svg ",'<svg data-peca="revisao:area-erros-icone-svg" ')+'</span>'+
@@ -28577,7 +30042,7 @@
         opcao("ranking","trofeu","Ranking",
           "Em breve",
           "A disputa da semana está chegando",true)+
-        '</div>'+marcosHtml();
+        '</div>'+resumoPlanoProvaHtml("progresso")+marcosHtml();
     }
     function progressoMissoesHtml(){
       return '<div class="cartao missoes-cartao" data-peca="progresso:missoes-card">'+
@@ -30491,7 +31956,7 @@
            desenvolvimento, só na demonstração. No modo usuário
            e dentro do próprio ambiente de teste o item nem
            nasce — usuário comum nunca vê. */
-        ((!MODO_AMIGO&&!window.__testeAutomatico)?
+        ((!MODO_AMIGO&&!PREVIA_INICIO&&!window.__testeAutomatico)?
         '<button type="button" class="item-lista" data-acao="ver-como-amigo">'+
         '<span class="selo">'+ic("olho")+'</span>'+
         '<span><b>Ver como o amigo vê</b><span class="sub">Troca na hora para a versão limpa, sem editor nem bastidor, numa conta separada que não toca seu progresso. Para sair, toque em Voltar para a minha versão, na barra do topo.</span></span>'+
@@ -30576,7 +32041,7 @@
         '<div class="backup-opcao"><button type="button" class="btn secundario" data-acao="importar">'+ic("subir")+'Importar backup</button>'+
         '<p><b>Trazer</b> um arquivo de outro aparelho.</p></div>'+
         '</div>'+
-        '<p style="margin-top:16px">'+fraseAmigo("Com login Google ou link no e-mail, sem senha, o progresso fica na sua conta e sincroniza sozinho. Sem login, fica só neste navegador — para outro aparelho, use o backup.","Com login Google ou link no e-mail, sem senha, seu progresso fica na sua conta e volta em outro aparelho. Sem login, fica só neste aparelho — para levar para outro, baixe o backup aqui e importe lá.")+'</p>'+
+        '<p style="margin-top:16px">'+fraseAmigo("Com login Google ou link no e-mail, sem senha, o progresso fica na sua conta e sincroniza sozinho. Na demonstração, o backup leva o progresso para outro aparelho.","Seu progresso fica na sua conta e volta em outro aparelho ao entrar. O backup é uma cópia extra para você guardar.")+'</p>'+
         '<p style="margin-top:10px;font-weight:700" id="backupSyncTexto">'+esc(textoSync())+'</p></div>',etiquetarBackup);
     };
     function etiquetarOpiniao(view){
@@ -30623,7 +32088,7 @@
         '<div class="cartao" style="margin-top:22px"><h3>O que fica salvo e por quanto tempo</h3><ul>'+
         '<li><b>Progresso de estudo:</b> pontos, respostas, caderno de erros, palavras guardadas, meta, dias seguidos, simulados e plano. Fica guardado neste aparelho e, se você entrar com Google ou link no e-mail, também na sua conta na nuvem (Firebase, do Google), para voltar em outro aparelho. Cada pessoa só acessa o próprio progresso.</li>'+
         (MODO_AMIGO?
-        '<li><b>Entrada:</b> com Google ou link enviado ao e-mail, sem senha, ou direto neste aparelho sem login. Nunca pedimos documento, CPF ou foto para estudar. O nome e o e-mail aparecem só para mostrar quem entrou.</li>'+
+        '<li><b>Entrada:</b> para estudar, entre ou crie sua conta com Google ou link enviado ao e-mail, sem senha nova. Progresso antigo guardado neste aparelho se junta à conta ao entrar, sem perder nada. Nunca pedimos documento, CPF ou foto para estudar. O nome e o e-mail aparecem só para mostrar quem entrou.</li>'+
         '<li><b>Ranking:</b> ainda não abriu. Quando abrir, só nome e constância da semana aparecem; e-mail, nunca.</li>':
         '<li><b>Login:</b> Google ou link enviado ao e-mail, sem senha. O nome e o e-mail aparecem só para mostrar quem entrou. Nunca pedimos documento, CPF ou foto para estudar.</li>'+
         '<li><b>Ranking:</b> seu nome e seus pontos da semana aparecem. O e-mail nunca aparece.</li>')+
@@ -30672,13 +32137,15 @@
       if(typeof agendarAquecimento==="function")agendarAquecimento();
     }
 
-    /* ===== ENTRADA (login primeiro; perguntas só depois dele) =====
-       "Sou novo: começar agora" leva ao login (Google ou e-mail
-       sem senha) e as 5 perguntas vêm depois de entrar. Nenhuma
-       pergunta antes do login. */
+    /* ===== ENTRADA (conta primeiro; perguntas só depois) =====
+       Continuar com Google, Continuar com e-mail sem senha e
+       Criar conta. Criar conta usa os mesmos métodos reais:
+       Google ou link no e-mail, sem senha nova e sem cadastro
+       local fingido. Na versão do usuário não há estudar sem
+       conta. */
     var loginNovo=false;
     /* Peças do login com nome fixo (fase 7), igual na oficial
-       e na remontada e entre as sub-telas (entrada, Sou novo,
+       e na remontada e entre as sub-telas (entrada, Criar conta,
        e-mail e código): Muki estática e frase dela, benefícios,
        botões, campo do e-mail e caixinhas do código pelo papel
        de cada uma, não pelo texto do momento. */
@@ -30718,13 +32185,14 @@
       p('.login-acoes [data-login="montar"]',"login:botao-novo");
       p(".login-btn-conteudo","login:botao-novo-conteudo");
       p(".login-btn-conteudo svg","login:botao-novo-icone");
-      p('.login-acoes [data-login="pular"]',"login:botao-pular");
-      p('.login-acoes [data-login="pular"] svg',
-        "login:botao-pular-icone");
+      p('.login-acoes [data-login="demonstracao"]',
+        "login:botao-demonstracao");
+      p('.login-acoes [data-login="previa-inicio"]',
+        "login:botao-previa-inicio");
       p(".login-acoes .login-nota","login:nota");
       p(".login-acoes .login-nota svg","login:nota-icone");
       p(".login-acoes .login-nota span","login:nota-texto");
-      /* Card das sub-telas (Sou novo, e-mail, código): o papel
+      /* Card das sub-telas (Criar conta, e-mail, código): o papel
          vem da sub-tela aberta, guardado em data-login-papel
          no próprio card ao montar. */
       var card=el.querySelector(".login-caixa");
@@ -30745,6 +32213,8 @@
           base+"-email-icone");
         etiquetarPeca(card,'[data-login="voltar-entrada"]',
           base+"-voltar");
+        etiquetarPeca(card,'[data-login="previa-inicio"]',
+          base+"-previa-inicio");
         etiquetarPecas(card,".login-nota",
           [base+"-nota-demo",base+"-nota-idade"]);
         etiquetarPecas(card,".login-nota svg",
@@ -30785,6 +32255,17 @@
           base+"-trocar");
       }
     }
+    /* Foco invisível no título ao abrir/trocar sub-tela do
+       login: leitor de tela e Tab começam do lugar certo, mas
+       nenhum botão nasce focado nem com borda/anel amarelo.
+       O anel azul só aparece navegando por teclado. */
+    function focarTituloLogin(){
+      var titulo=document.querySelector(
+        "#loginTela .login-acoes-titulo,#loginTela .login-caixa h2");
+      if(!titulo)return;
+      titulo.setAttribute("tabindex","-1");
+      titulo.focus({preventScroll:true});
+    }
     function abrirLogin(){
       loginNovo=false;renderLogin();
       var telaLogin=document.getElementById("loginTela");
@@ -30793,20 +32274,18 @@
       atualizarCenarioAnimacao();
       window.scrollTo({top:0});
       reaplicarAjustesEditor();
-      var primeiro=document.querySelector("#loginTela button");
-      /* Foco para acessibilidade sem rolar a tela: em altura
-         curta o login abria já rolado, cortando mascote e frase. */
-      if(primeiro)primeiro.focus({preventScroll:true});
+      focarTituloLogin();
     }
     function fecharLogin(){
       document.getElementById("loginTela").classList.remove("aberta");
       atualizarCenarioAnimacao();
     }
-    /* Pular direto para a tela inicial, sem cadastro e sem apagar
-       progresso nem conta salva: só marca a entrada (para recarregar
-       não cair no login de novo) e abre a tela inicial. Sair da
-       conta no perfil volta para esta tela quando quiser. */
-    function pularLogin(){
+    /* Só no cartão do Joaquim: abre a demonstração para ele
+       construir/testar (editor e fiscal nas Configurações).
+       Na versão do usuário, no link de teste e no modo amigo
+       este caminho não existe. */
+    function abrirDemonstracaoJoaquim(){
+      if(MODO_AMIGO||PREVIA_AMIGO||PREVIA_INICIO)return;
       loginNovo=false;
       marcarEntrada();
       fecharLogin();
@@ -30821,12 +32300,15 @@
       var iconeInfo='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.4"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>';
       el.classList.remove("foto");
       el.classList.toggle("montando",loginNovo);
-      if(MODO_AMIGO){
-        /* Entrada do amigo (Etapa 5): login real limpo com
-           Google ou link no e-mail, sem editor, testes,
-           Premium nem bastidor. Começar agora guarda só
-           neste aparelho, numa conta local separada que
-           nunca mistura com a conta real. */
+      if(MODO_AMIGO&&!loginNovo){
+        /* Entrada do amigo: conta obrigatória, login real limpo
+           com Google ou link no e-mail e Criar conta pelos
+           mesmos métodos. Sem editor, testes, Premium, bastidor
+           nem estudar sem conta. Progresso local antigo não
+           libera a entrada e se junta à conta ao entrar. */
+        var temLocalAntigo=CONTA_EXEMPLO==="amigo"&&
+          !localAmigoJaMesclado()&&
+          temConteudoDemo(sanitizarDados(coletarDados()));
         el.innerHTML='<div class="login-inicio hue-login login-novo login-captura">'+
         '<div class="login-apresentacao">'+
         '<div class="login-robo">'+mascote("login","","mascote-login")+'</div>'+
@@ -30839,12 +32321,12 @@
         '</ul></div>'+
         '<div class="login-acoes">'+
         '<h2 class="login-acoes-titulo">Pronto para evoluir<br>nos estudos?</h2>'+
-        '<p class="login-acoes-sub">Comece agora, de graça. Seu plano de hoje já nasce pronto.</p>'+
+        '<p class="login-acoes-sub">Entre ou crie sua conta, de graça. Seu plano de hoje já nasce pronto.</p>'+
         '<button type="button" class="login-btn login-btn-google" data-login="entrar">'+iconeGoogle+'Continuar com Google</button>'+
         '<button type="button" class="login-btn login-btn-email" data-login="email">'+ic("carta")+'Continuar com e-mail, sem senha</button>'+
-        '<button type="button" class="login-btn login-btn-novo" data-login="pular"><span class="login-btn-conteudo">'+iconeFoguete+'Começar agora</span></button>'+
+        '<button type="button" class="login-btn login-btn-novo" data-login="montar"><span class="login-btn-conteudo">'+iconeFoguete+'Primeira vez aqui? Criar conta</span></button>'+
         '<p class="otp-estado" id="loginEstado" role="status" aria-live="polite"></p>'+
-        '<p class="login-nota">'+iconeInfo+'<span>'+esc(textoNotaLogin())+' Começar agora guarda só neste aparelho, separado da conta.</span></p>'+
+        '<p class="login-nota">'+iconeInfo+'<span>'+esc(textoNotaLogin())+(temLocalAntigo?' Seu progresso guardado neste aparelho se junta à sua conta ao entrar, sem perder nada.':' Para estudar, é preciso entrar na sua conta.')+'</span></p>'+
         '<p class="login-nota">'+iconeInfo+'<span>Para maiores de 18 anos. Os termos e a privacidade estão em Configurações, em linguagem simples.</span></p>'+
         '</div></div>';
         etiquetarLogin(el);
@@ -30855,9 +32337,10 @@
            raposinha grande acenando, frase principal com a
            última parte em degradê, subtítulo e os três
            benefícios com ícone em quadradinho à esquerda;
-           título, subtítulo e os quatro botões de sempre à
-           direita, separados por linha vertical fina. Os
-           botões fazem exatamente o que já faziam. */
+           título, subtítulo e os três botões da conta à
+           direita, separados por linha vertical fina. Abaixo,
+           só no cartão do Joaquim, o acesso pequeno à
+           demonstração para editor e testes. */
         var iconeFaisca='<svg class="login-faisca" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 3v5M14.5 5.5 11 9.5M20 11h-5.5"/></svg>';
         el.innerHTML='<div class="login-inicio hue-login login-novo login-captura">'+
         '<div class="login-apresentacao">'+
@@ -30872,24 +32355,28 @@
         '</ul></div>'+
         '<div class="login-acoes">'+
         '<h2 class="login-acoes-titulo">Pronto para evoluir<br>nos estudos?'+iconeFaisca+'</h2>'+
-        '<p class="login-acoes-sub">Crie sua conta gratuitamente e comece agora.</p>'+
+        '<p class="login-acoes-sub">Entre ou crie sua conta gratuitamente.</p>'+
         '<button type="button" class="login-btn login-btn-google" data-login="entrar">'+iconeGoogle+'Continuar com Google</button>'+
         '<button type="button" class="login-btn login-btn-email" data-login="email">'+ic("carta")+'Continuar com e-mail, sem senha</button>'+
-        '<button type="button" class="login-btn login-btn-novo" data-login="montar"><span class="login-btn-conteudo">'+iconeFoguete+'Sou novo: começar agora</span></button>'+
-        '<button type="button" class="login-btn login-btn-pular" data-login="pular">'+ic("play")+'Pular para a tela inicial</button>'+
+        '<button type="button" class="login-btn login-btn-novo" data-login="montar"><span class="login-btn-conteudo">'+iconeFoguete+'Primeira vez aqui? Criar conta</span></button>'+
+        (PREVIA_INICIO?"":'<button type="button" class="login-previa-inicio" data-login="previa-inicio"><span>Ver perguntas e tutorial (só na demonstração)</span><small>Entra como conta nova simulada, separada da sua, para passar pelo começo inteiro: perguntas, diagnóstico e tutorial. Dá para reiniciar e testar de novo.</small></button>')+
         '<p class="otp-estado" id="loginEstado" role="status" aria-live="polite"></p>'+
         '<p class="login-nota">'+iconeInfo+'<span>'+esc(textoNotaLogin())+'</span></p>'+
+        (PREVIA_INICIO?"":'<button type="button" class="login-demo-joaquim" data-login="demonstracao">Demonstração do Joaquim · editor e testes</button>')+
         '</div></div>';
         etiquetarLogin(el);
         return;
       }
-      /* "Sou novo": login primeiro; depois de entrar, plano pronto na tela inicial, sem perguntas. */
+      /* Criar conta: mesmos métodos reais, sem senha nova e
+         sem cadastro local. Depois de entrar, plano pronto na
+         tela inicial, sem perguntas. */
       el.innerHTML='<div class="login-caixa" data-login-papel="novo">'+mascote("login","Raposinha roxa acenando, dando boas-vindas","mascote-login")+
-      '<h2>Seu plano já nasce pronto</h2>'+
-      '<p>Entre com Google ou e-mail sem senha e caia direto na tela inicial, com o plano de hoje pronto. Sem perguntas para começar: a gente se conhece estudando.</p>'+
+      '<h2>Criar sua conta</h2>'+
+      '<p>Sua conta é criada com Google ou com um link no seu e-mail, sem senha nova para lembrar. Se você já tiver conta, entra nela; se ainda não tiver, ela nasce na hora. Depois, são perguntas rápidas e 10 questões para montar sua grade personalizada.</p>'+
       '<button type="button" class="login-btn login-btn-google" data-login="entrar">'+iconeGoogle+'Criar conta com Google</button>'+
       '<button type="button" class="login-btn login-btn-email" data-login="email">'+ic("carta")+'Criar conta com e-mail, sem senha</button>'+
       '<button type="button" class="login-btn login-btn-fantasma" data-login="voltar-entrada">Voltar para a entrada</button>'+
+      ((!MODO_AMIGO&&!PREVIA_AMIGO&&!PREVIA_INICIO)?'<button type="button" class="login-previa-inicio" data-login="previa-inicio"><span>Ver perguntas e tutorial (só na demonstração)</span><small>Entra como conta nova simulada, separada da sua, para passar pelo começo inteiro: perguntas, diagnóstico e tutorial. Dá para reiniciar e testar de novo.</small></button>':"")+
       '<p class="otp-estado" id="loginEstado" role="status" aria-live="polite"></p>'+
       '<p class="login-nota">'+iconeInfo+'<span>'+esc(textoNotaLogin())+'</span></p>'+
       '<p class="login-nota">'+iconeInfo+'<span>Para maiores de 18 anos. Ao criar a conta, você aceita os termos de uso e a privacidade, em linguagem simples, em Configurações.</span></p></div>';
@@ -31297,21 +32784,82 @@
       var loginBtn=e.target.closest("[data-login]");
       if(loginBtn){
         var acaoLogin=loginBtn.getAttribute("data-login");
-        if(acaoLogin==="pular")pularLogin();
+        if(acaoLogin==="demonstracao")abrirDemonstracaoJoaquim();
+        else if(acaoLogin==="previa-inicio")abrirPreviaInicio();
         else if(acaoLogin==="montar"){loginNovo=true;renderLogin();
-          reaplicarAjustesEditor();
-          var primeiroNovo=document.querySelector("#loginTela button");
-          if(primeiroNovo)primeiroNovo.focus({preventScroll:true});}
+          reaplicarAjustesEditor();focarTituloLogin();}
         else if(acaoLogin==="entrar")entrarComGoogle(loginBtn);
-        else if(acaoLogin==="email")abrirCodigoEmail("email");
+        else if(acaoLogin==="email")
+          abrirCodigoEmail(loginNovo?"criar":"email");
         else if(acaoLogin==="trocar-email")abrirCodigoEmail(loginOrigem);
-        else if(acaoLogin==="voltar-entrada"){loginNovo=false;loginAguardandoConfirmacaoLink=false;renderLogin();reaplicarAjustesEditor();}
+        else if(acaoLogin==="voltar-entrada"){
+          var papelVolta=loginBtn.closest(".login-caixa");
+          papelVolta=papelVolta?
+            papelVolta.getAttribute("data-login-papel"):null;
+          loginNovo=papelVolta!=="novo"&&loginOrigem==="criar";
+          if(!loginNovo)loginOrigem="email";
+          loginAguardandoConfirmacaoLink=false;
+          renderLogin();reaplicarAjustesEditor();focarTituloLogin();}
         else if(acaoLogin==="enviar-codigo")enviarCodigoDemo(loginBtn);
         else if(acaoLogin==="reenviar-codigo"){
           if(loginEmail)enviarLinkEmail(loginEmail,loginBtn);
-          else abrirCodigoEmail("email");
+          else abrirCodigoEmail(loginOrigem);
         }
-        else concluirLogin();
+        /* Ação desconhecida no login não entra: sem caminho
+           escondido de estudar sem conta. */
+        return;
+      }
+      var inicioOpcao=e.target.closest("[data-inicio-opcao]");
+      if(inicioOpcao){
+        var pergInicio=perguntasInicio()[
+          estado.onboarding.inicioPasso||0];
+        if(pergInicio){
+          salvarRespostaInicio(pergInicio,
+            inicioOpcao.getAttribute("data-inicio-opcao"));
+          renderInicioContaNova();
+        }
+        return;
+      }
+      var inicioDia=e.target.closest("[data-inicio-dia]");
+      if(inicioDia){
+        var diaTocado=inicioDia.getAttribute("data-inicio-dia");
+        var diasAtuais=estado.onboarding.diasSemana?
+          estado.diasEstudo.slice():[];
+        var posDiaInicio=diasAtuais.indexOf(diaTocado);
+        if(posDiaInicio>=0)diasAtuais.splice(posDiaInicio,1);
+        else diasAtuais.push(diaTocado);
+        estado.diasEstudo=DIAS_SEMANA.filter(function(d){
+          return diasAtuais.indexOf(d)>=0;});
+        estado.onboarding.diasSemana=estado.diasEstudo.length;
+        salvarEstadoAgora();renderInicioContaNova();
+        return;
+      }
+      var inicioBtn=e.target.closest("[data-inicio]");
+      if(inicioBtn){
+        var acaoInicio=inicioBtn.getAttribute("data-inicio");
+        var onbInicio=estado.onboarding;
+        if(acaoInicio==="voltar"){
+          onbInicio.inicioPasso=Math.max(0,
+            (onbInicio.inicioPasso||0)-1);
+          salvarEstadoAgora();renderInicioContaNova();
+        }else if(acaoInicio==="tempo-avancado"){
+          inicioTempoAvancado=true;renderInicioContaNova();
+        }else if(acaoInicio==="voltar-perguntas"){
+          onbInicio.inicioPasso=perguntasInicio().length-1;
+          salvarEstadoAgora();renderInicioContaNova();
+        }else if(acaoInicio==="continuar"){
+          var pergAtualInicio=perguntasInicio()[
+            onbInicio.inicioPasso||0];
+          if(pergAtualInicio&&inicioPassoValido(pergAtualInicio)){
+            onbInicio.inicioPasso=(onbInicio.inicioPasso||0)+1;
+            if(onbInicio.inicioPasso>=perguntasInicio().length)
+              aplicarRespostasInicio();
+            salvarEstadoAgora();renderInicioContaNova();
+          }
+        }else if(acaoInicio==="diagnostico"){
+          onbInicio.inicioPasso=6;salvarEstadoAgora();
+          fecharOnboarding();iniciarDiagnostico();
+        }
         return;
       }
       var onbOpcao=e.target.closest("[data-onb-opcao]");
@@ -31633,9 +33181,25 @@
         irPara("treinar",false);
         avisar("Bloco fechado. Descanse — amanhã o plano continua daqui.","cafe");
       }
+      else if(acao==="alternar-grade-inicial"){
+        gradeInicialAberta=!gradeInicialAberta;
+        RENDER.treinar();
+        var setaGrade=document.querySelector(
+          '[data-acao="alternar-grade-inicial"]');
+        if(setaGrade)setaGrade.focus({preventScroll:true});
+      }
+      else if(acao==="ocultar-grade-inicial"){
+        estado.onboarding.gradeOcultaInicial=true;
+        gradeInicialAberta=false;
+        salvarEstadoAgora();RENDER.treinar();
+        avisar("Pronto! Caso queira ver sua grade de novo, "+
+          "ela fica guardada em Progresso.","calendarioCheck");
+      }
       else if(acao==="mudar-grade")
         abrirGradeFluxo("config",null,
-          botao.closest("#view-treinar")?"treinar":"configuracoes");
+          botao.closest("#view-treinar")?"treinar":
+          botao.closest("#view-progresso")?"progresso":
+          "configuracoes");
       else if(acao==="convite-plano")abrirConvitePlano();
       else if(acao==="convite-recomendado")abrirRecomendadoPlano();
       else if(acao==="convite-meu-jeito"){
@@ -32912,8 +34476,11 @@
       loginTentativa++;loginEntrando=false;
       loginNovo=false;loginEmail="";loginAguardandoConfirmacaoLink=false;
     }
+    /* Entrada simulada só da conta de teste do fiscal, em
+       memória. Usuário de verdade entra pelo Google ou pelo
+       link no e-mail; esta função não é caminho de entrada. */
     function concluirLogin(){
-      if(loginEntrando)return;
+      if(!window.__testeAutomatico||loginEntrando)return;
       loginEntrando=true;
       /* Entrou: a marca fica guardada para recarregar não voltar ao
          login, e o estado salva já, mesmo fechando nas perguntas. */
@@ -32934,15 +34501,18 @@
     /* Etapa 5: e-mail sem senha de verdade — link de acesso
        enviado pelo Firebase, igual ao site real. Nada de
        código fingido: se o servidor recusar neste endereço,
-       a mensagem diz isso e o estudo local continua. */
+       a mensagem diz isso e ninguém entra sem conta. */
     function abrirCodigoEmail(origem){
       loginTentativa++;loginEntrando=false;
       loginOrigem=origem||"email";
       var el=document.getElementById("loginTela");
       el.classList.remove("foto");el.classList.add("montando");
+      var criandoConta=loginOrigem==="criar";
       el.innerHTML='<div class="login-caixa" data-login-papel="email">'+mascote("reacao:carregando","Mascote esperando o link chegar","mascote-login")+
-        "<h2>Entrar com e-mail, sem senha</h2>"+
-        "<p>Você recebe um link de acesso no e-mail e toca nele para entrar. Sem senha para lembrar. De preferência, abra o link neste mesmo aparelho.</p>"+
+        "<h2>"+(criandoConta?"Criar conta com e-mail, sem senha":"Entrar com e-mail, sem senha")+"</h2>"+
+        "<p>"+(criandoConta?
+          "Você recebe um link no e-mail e toca nele para criar sua conta e entrar. Sem senha nova para lembrar. De preferência, abra o link neste mesmo aparelho.":
+          "Você recebe um link de acesso no e-mail e toca nele para entrar. Sem senha para lembrar. De preferência, abra o link neste mesmo aparelho.")+"</p>"+
         '<label class="campo" for="loginEmail" style="color:#fff;text-align:left">Seu e-mail</label>'+
         '<input type="email" id="loginEmail" inputmode="email" placeholder="voce@email.com" '+
         'autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" '+
@@ -32990,13 +34560,14 @@
       el.classList.remove("foto");el.classList.add("montando");
       el.innerHTML='<div class="login-caixa" data-login-papel="codigo">'+mascote("pensando","Mascote pensando, esperando o link","mascote-login")+
         "<h2>Link enviado</h2>"+
-        "<p>Enviamos um link de acesso para <b>"+esc(email)+"</b>. Abra seu e-mail neste aparelho e toque no link para entrar. Se não chegar em alguns minutos, confira a caixa de spam.</p>"+
+        "<p>Enviamos um link de acesso para <b>"+esc(email)+"</b>. Abra seu e-mail neste aparelho e toque no link para "+(loginOrigem==="criar"?"criar sua conta e entrar":"entrar")+". Se não chegar em alguns minutos, confira a caixa de spam.</p>"+
         '<p class="otp-estado" id="loginEstado" role="status" aria-live="polite"></p>'+
         '<button type="button" class="login-btn login-btn-fantasma" data-login="reenviar-codigo">Reenviar link de acesso</button>'+
         '<button type="button" class="login-btn login-btn-fantasma" data-login="trocar-email">Trocar o e-mail</button>'+
         '<button type="button" class="login-btn login-btn-fantasma" data-login="voltar-entrada">Voltar para a entrada</button></div>';
       etiquetarLogin(el);
       reaplicarAjustesEditor();
+      focarTituloLogin();
     }
     /* ===== Tutorial guiado pela raposinha (16/12) =====
        Depois do plano pronto, na primeira vez: tudo bloqueado, a
@@ -34013,10 +35584,11 @@
        Primeiro volta o que ficou guardado neste navegador (conta nova
        zerada, se nada houver nesta geração, ou o zero da conta apagada),
        depois a virada de dia/semana/mês acerta as datas. Atividade pela
-       metade não volta: só o progresso concluído. Sem a marca de entrada,
-       quem recebe é a tela de login; depois do login de demonstração,
-       quem ainda não fez os primeiros passos cai no onboarding, e quem
-       já fez vai direto para a tela inicial com o progresso guardado. */
+       metade não volta: só o progresso concluído. Sem conta liberada,
+       quem recebe é a tela de login; na versão do usuário, só conta
+       real logada entra direto e progresso local antigo não libera.
+       Depois de entrar, quem ainda não fez os primeiros passos cai
+       no onboarding, e quem já fez vai direto para a tela inicial. */
     /* Ponte editor visual <-> aplicativo, exposta de verdade:
        trocar de tela pelo painel do editor chama estas funções.
        Sem typeof escondendo falha: se quebrar, quebra alto. */
@@ -34090,7 +35662,7 @@
        Sem entrada, o login abre primeiro e a tela inicial só
        monta depois de entrar: imagem de tela escondida não
        baixa atrás do login. */
-    if(!contaEntrada)abrirLogin();
+    if(!entradaContaLiberada())abrirLogin();
     else{
       irPara("treinar",false);
       if(!estado.onboarding.feito)entradaQuaseZero();
@@ -45167,10 +46739,10 @@
       var TESTES=[
         {nome:"Abrir sem erro",
          significado:"alguma mudança quebrou a abertura e a pessoa pode nem conseguir entrar."},
-        {nome:"Login",
+        {nome:"Login e perguntas da conta nova",
          significado:"o caminho de entrada quebrou e quem está deslogado fica preso do lado de fora."},
-        {nome:"Entrada quase zero e plano automático",
-         significado:"quem entra pela primeira vez pode cair em pergunta ou montagem de grade em vez de cair na tela inicial com o plano pronto."},
+        {nome:"Diagnóstico e grade até a prova",
+         significado:"conta nova pode ficar sem diagnóstico, com grade que não cabe no tempo dela ou sem plano de hoje pronto depois."},
         {nome:"Tutorial cabendo na tela e concluindo",
          significado:"o tutorial pode ficar cortado, travado num passo ou impossível de concluir, e a pessoa abandona antes de estudar."},
         {nome:"Cinco abas abrindo",
@@ -45296,6 +46868,85 @@
         var ativa=document.querySelector(".view.ativa");
         return !!(ativa&&ativa.children.length);
       }
+      async function responderQuestoesFiscal(qtd,minha){
+        for(var i=0;i<qtd;i++){
+          await esperarAte(function(){
+            return telaAtiva()==="questao"&&
+              q("[data-alternativa]")?true:null;
+          },8000,"a questão "+(i+1)+" do diagnóstico não abriu",minha);
+          var formato=q('[data-acao="formato-entendi"]');
+          if(formato){formato.click();await esperar(250,minha);}
+          q("[data-alternativa]").click();
+          var responder=await esperarAte(function(){
+            var b=q("#btnResponder");
+            return b&&!b.disabled?b:null;
+          },6000,"Responder não liberou no diagnóstico",minha);
+          responder.click();
+          var proxima=await esperarAte(function(){
+            return q('.faixa-feedback [data-acao="proxima"]');
+          },6000,"a correção do diagnóstico não apareceu",minha);
+          proxima.click();
+          await esperar(350,minha);
+        }
+      }
+      async function responderPerguntasInicioFiscal(escolhas,minha){
+        for(var i=0;i<escolhas.length;i++){
+          await esperarAte(function(){
+            return q("#onbFundo.aberto [data-inicio-opcao]")||
+              q("#onbFundo.aberto [data-inicio-dia]")?true:null;
+          },8000,"a pergunta inicial "+(i+1)+" não abriu",minha);
+          if(escolhas[i].indexOf("dias:")===0){
+            var diasEscolhidos=escolhas[i].slice(5).split(",");
+            /* Resposta personalizada: marca de 1 até 7 dias e
+               confere uma fala diferente para cada quantidade;
+               com 7, nada de descanso também é treino. */
+            var ordemDias=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+            var falasDias=[];
+            for(var nd=0;nd<ordemDias.length;nd++){
+              var btnDia=q('[data-inicio-dia="'+ordemDias[nd]+'"]');
+              afirmar(btnDia,"não achei o dia tocável "+ordemDias[nd]);
+              btnDia.click();await esperar(180,minha);
+              var falaDia=q("#onbCaixa .onb-fala");
+              afirmar(falaDia&&falaDia.textContent.trim(),
+                "o Kitsu não respondeu com "+(nd+1)+" dia(s)");
+              falasDias.push(falaDia.textContent.trim());
+            }
+            afirmar(new Set(falasDias).size===7,
+              "a fala do Kitsu não mudou para cada quantidade de dias: "+
+              falasDias.join(" | "));
+            afirmar(!/descanso também é treino/i.test(falasDias[6])&&
+              /todo dia/i.test(falasDias[6]),
+              "com 7 dias o Kitsu falou de descanso que não existe");
+            afirmar(/1 dia por semana/i.test(falasDias[0]),
+              "com 1 dia a fala não foi a de 1 dia");
+            for(var dd=0;dd<ordemDias.length;dd++){
+              if(diasEscolhidos.indexOf(ordemDias[dd])<0){
+                q('[data-inicio-dia="'+ordemDias[dd]+'"]').click();
+                await esperar(180,minha);
+              }
+            }
+            afirmar(qa("#onbCaixa [data-inicio-dia].ativo").length===
+              diasEscolhidos.length,
+              "os dias finais não bateram com os escolhidos");
+            afirmar(q("#onbFundo.aberto [data-inicio-dia]"),
+              "tocar nos dias avançou sozinho");
+          }else{
+            var opcao=q('[data-inicio-opcao="'+escolhas[i]+'"]');
+            afirmar(opcao,"não achei a opção "+escolhas[i]+
+              " na pergunta inicial "+(i+1));
+            opcao.click();
+            await esperar(300,minha);
+            afirmar(q("#onbFundo.aberto [data-inicio-opcao]")||
+              q("#onbFundo.aberto [data-inicio-dia]"),
+              "tocar na opção avançou sozinho na pergunta "+(i+1));
+          }
+          var continuar=q('[data-inicio="continuar"]');
+          afirmar(continuar&&!continuar.disabled,
+            "Continuar não liberou na pergunta "+(i+1));
+          continuar.click();
+          await esperar(350,minha);
+        }
+      }
       function clicarNav(id){
         var btn=q('#menuInferior [data-nav="'+id+'"]');
         afirmar(btn,"não achei o botão da aba "+id+" na barra de baixo");
@@ -45330,13 +46981,63 @@
           await esperar(600,minha);
           afirmar(q("#loginTela.aberta"),
             "conta nova de teste não caiu na tela de login");
+          var textoLoginDemo=q("#loginTela").textContent;
+          afirmar(q('#loginTela [data-login="entrar"]')&&
+            q('#loginTela [data-login="email"]')&&
+            q('#loginTela [data-login="montar"]')&&
+            /criar conta/i.test(textoLoginDemo),
+            "o login ficou sem Google, e-mail ou Criar conta");
+          afirmar(!q('#loginTela [data-login="pular"]')&&
+            !/começar agora|pular para a tela inicial|sou novo/i
+              .test(textoLoginDemo),
+            "o login ainda oferece entrar sem conta");
+          afirmar(q('#loginTela [data-login="demonstracao"]'),
+            "o acesso da demonstração do Joaquim sumiu do cartão");
+          var btnPrevia=q('#loginTela [data-login="previa-inicio"]');
+          afirmar(btnPrevia&&
+            /ver perguntas e tutorial \(só na demonstração\)/i
+              .test(btnPrevia.textContent)&&
+            /conta nova simulada/i.test(btnPrevia.textContent),
+            "o caminho Ver perguntas e tutorial (só na demonstração) sumiu do login do cartão");
+          btnPrevia.click();
+          await esperarAte(function(){
+            return q("#previaInicioBarra")&&
+              q("#onbFundo.aberto [data-inicio-opcao]")&&
+              ponte.contaAtual()==="joaquim-previa-inicio"?true:null;
+          },8000,"a prévia do Joaquim não abriu nas perguntas da conta simulada",minha);
+          afirmar(/prévia do joaquim/i.test(
+              q("#previaInicioBarra").textContent)&&
+            /conta nova simulada/i.test(
+              q("#previaInicioBarra").textContent)&&
+            q("#previaInicioReiniciar")&&q("#previaInicioVoltar"),
+            "a barra da prévia não rotulou a conta simulada nem trouxe Reiniciar/Voltar");
+          afirmar(/quando é a sua prova/i.test(
+              q("#onbCaixa").textContent),
+            "a prévia não caiu na primeira pergunta essencial");
+          q("#previaInicioReiniciar").click();
+          await esperarAte(function(){
+            return q("#onbFundo.aberto [data-inicio-opcao]")&&
+              /pergunta 1 de 4/i.test(q("#onbCaixa").textContent)
+              ?true:null;
+          },8000,"reiniciar a prévia não voltou para a primeira pergunta",minha);
+          q("#previaInicioVoltar").click();
+          await esperarAte(function(){
+            return !q("#previaInicioBarra")&&
+              q("#loginTela.aberta")&&
+              ponte.contaAtual()==="teste-automatico"?true:null;
+          },8000,"voltar da prévia não restaurou a conta anterior no login",minha);
+          afirmar(!doc().activeElement||
+            doc().activeElement.tagName!=="BUTTON",
+            "o login nasceu com botão focado");
+          afirmar(!q("#loginTela button:focus-visible"),
+            "o login nasceu com anel de foco visível em botão");
           afirmar(qa('#menuInferior [data-nav]').length===5,
             "a barra de abas não montou com 5 abas");
           afirmar(doc().body.textContent.trim().length>50,
             "a primeira tela veio vazia ou travada");
           afirmarSemErroNovo(0,"na abertura");
           ctx.errosAte=erros().length;
-          return "Abriu na tela de login da conta de teste em memória, nesta própria página, com as 5 abas montadas e nenhum erro grave.";
+          return "Abriu na tela de login da conta de teste em memória, nesta própria página, com Google, e-mail e Criar conta, sem Começar agora/Pular, sem botão focado ao abrir, com as 5 abas montadas e nenhum erro grave. A prévia do Joaquim (Ver perguntas e tutorial, só na demonstração) entrou na conta nova simulada separada, abriu nas perguntas, reiniciou do zero e voltou restaurando a conta anterior.";
         },
         /* 2. Login (conta de teste: adaptador simulado, sem
            tocar conta real) + verificações internas da
@@ -45348,11 +47049,30 @@
             "a verificação interna da Etapa 5 não ligou");
           var detalheEtapa5=ponte.verificarEtapa5();
           var montar=q('[data-login="montar"]');
-          afirmar(montar,"não achei o botão Sou novo: começar agora");
+          afirmar(montar&&/primeira vez aqui\? criar conta/i.test(montar.textContent),
+            "não achei o caminho secundário Primeira vez aqui? Criar conta");
+          afirmar(/sua conta guarda seu progresso em qualquer aparelho/i
+              .test(q("#loginTela").textContent)&&
+            !/nunca pedimos sua senha do google/i
+              .test(q("#loginTela").textContent),
+            "o login não explicou conta em qualquer aparelho");
           montar.click();
           var emailBtn=await esperarAte(function(){
             return q('[data-login="email"]');},6000,
             "a tela de criar conta não abriu",minha);
+          var textoCriar=q("#loginTela").textContent;
+          afirmar(/criar sua conta/i.test(textoCriar)&&
+            /sem senha nova/i.test(textoCriar)&&
+            /criar conta com google/i.test(textoCriar)&&
+            /criar conta com e-mail/i.test(textoCriar),
+            "Criar conta não explicou Google/link no e-mail sem senha nova");
+          afirmar(!q('#loginTela input[type="password"]'),
+            "Criar conta pediu senha nova");
+          afirmar(q('#loginTela [data-login="previa-inicio"]'),
+            "a tela Criar conta da demonstração ficou sem o caminho Ver perguntas e tutorial");
+          afirmar(!doc().activeElement||
+            doc().activeElement.tagName!=="BUTTON",
+            "Criar conta nasceu com botão focado");
           emailBtn.click();
           var campo=await esperarAte(function(){
             return q("#loginEmail");},6000,
@@ -45366,22 +47086,51 @@
           afirmar(voltar,"não achei Voltar para a entrada");
           voltar.click();
           var google=await esperarAte(function(){
-            return q('[data-login="entrar"]');},6000,
-            "a entrada não voltou depois do e-mail",minha);
+            return /criar sua conta/i.test(
+              q("#loginTela").textContent)&&
+              q('[data-login="entrar"]');},6000,
+            "voltar do e-mail não retornou para Criar conta",minha);
           google.click();
           await esperarAte(function(){
-            if(q("#loginTela.aberta"))return null;
-            var principal=q("#view-treinar .prop-acao");
-            return principal&&
-              (principal.getAttribute("data-acao")==="passo-dia"||
-               /hoje é folga/i.test(principal.textContent))
-              ?principal:null;
-          },8000,"depois de entrar, não caiu na tela inicial com o plano pronto (tela ativa: "+telaAtiva()+")",minha);
-          afirmar(!q("#onbFundo.aberto"),
-            "depois do login abriu pergunta/montagem em vez da tela inicial");
-          afirmarSemErroNovo(ctx.errosAte,"no login");
+            return !q("#loginTela.aberta")&&
+              q("#onbFundo.aberto [data-inicio-opcao]")?true:null;
+          },8000,"conta nova não caiu nas perguntas essenciais depois do login",minha);
+          var textoQ1=q("#onbCaixa").textContent;
+          afirmar(/quando é a sua prova/i.test(textoQ1)&&
+            /pergunta 1 de 4/i.test(textoQ1)&&
+            !/qual concurso/i.test(textoQ1)&&
+            !/em breve/i.test(textoQ1),
+            "com um concurso real só, a tela de concurso não devia aparecer");
+          await responderPerguntasInicioFiscal(
+            ["horizonte-6","dias:Seg,Ter,Qua,Qui,Sex","60","nunca"],minha);
+          await esperarAte(function(){
+            return q('[data-inicio="diagnostico"]')?true:null;
+          },8000,"o Kitsu não apresentou o diagnóstico depois das perguntas",minha);
+          var falaKitsu=q("#onbCaixa .inicio-fala");
+          afirmar(falaKitsu&&
+            falaKitsu.textContent.trim().length<=220,
+            "a fala do Kitsu antes das 10 questões voltou a ficar enorme ("+
+            (falaKitsu?falaKitsu.textContent.trim().length:0)+
+            " letras)");
+          var textoKitsu=q("#onbCaixa").textContent;
+          afirmar(/conhecer seu nível/i.test(textoKitsu)&&
+            /grade personalizada/i.test(textoKitsu)&&
+            /Ajustar meu plano, na tela inicial/i.test(textoKitsu)&&
+            /pode errar sem problema/i.test(textoKitsu)&&
+            /nasce pronta na hora/i.test(textoKitsu),
+            "a fala do Kitsu não apresentou diagnóstico nem onde mudar depois");
+          var dadosInicio=estadoTeste();
+          afirmar(dadosInicio&&dadosInicio.onboarding&&
+            dadosInicio.onboarding.concursoId==="inss"&&
+            dadosInicio.onboarding.diasSemana===5&&
+            dadosInicio.onboarding.tempoDiaMin===60&&
+            dadosInicio.onboarding.experiencia==="nunca"&&
+            dadosInicio.grade&&dadosInicio.grade.planoProva&&
+            dadosInicio.grade.planoProva.metaQuestoes===20,
+            "as respostas não salvaram nem montaram a grade preliminar");
+          afirmarSemErroNovo(ctx.errosAte,"no login e nas perguntas");
           ctx.errosAte=erros().length;
-          return "Entrou como pessoa nova pelo caminho simulado da conta de teste (tela de e-mail com link de acesso conferida, entrada pelo Google simulado) e caiu direto na tela inicial, sem perguntas. "+detalheEtapa5;
+          return "Criou/entrou como pessoa nova (Criar conta com Google ou link no e-mail, sem senha nova), respondeu as perguntas essenciais uma por tela com o Kitsu (INSS assumido sem tela inútil, horizonte de 6 meses, dias tocáveis, 1 hora por dia, nunca estudou; tocar não avançou sozinho) e chegou à apresentação do diagnóstico com o aviso do Ajustar meu plano na tela inicial. "+detalheEtapa5;
         },
         /* 3. Entrada quase zero e plano automático.
            Os ajustes reais do editor ficam suspensos na
@@ -45391,11 +47140,41 @@
            folga do plano (domingo) também é plano pronto:
            card da folga visível e acionável, sem pergunta. */
         async function(ctx,minha){
+          afirmar(ponte.verificarGradePersonalizada,
+            "a verificação da grade personalizada não ligou");
+          var detalheGrade=ponte.verificarGradePersonalizada();
+          var btnDiag=q('[data-inicio="diagnostico"]');
+          afirmar(btnDiag,"não achei o botão de começar o diagnóstico");
+          btnDiag.click();
+          await responderQuestoesFiscal(3,minha);
+          /* Fecha e abre no meio: retoma faltando 7, sem perder. */
+          ponte.reabrirContaTeste();
+          await esperarAte(function(){
+            return q('[data-inicio="diagnostico"]')&&
+              /faltam 7/i.test(q("#onbCaixa").textContent)?true:null;
+          },8000,"fechar no meio do diagnóstico não retomou faltando 7",minha);
+          q('[data-inicio="diagnostico"]').click();
+          await responderQuestoesFiscal(7,minha);
+          await esperarAte(function(){
+            return telaAtiva()==="resultado"&&
+              /o que eu descobri/i.test(
+                q("#view-resultado").textContent)?true:null;
+          },8000,"o resultado do diagnóstico não mostrou o nível descoberto",minha);
+          var botoesFim=qa("#view-resultado .rr-acoes button");
+          afirmar(botoesFim.length===1&&
+            botoesFim[0].textContent.trim()==="Continuar"&&
+            !/voltar ao início/i.test(
+              q("#view-resultado").textContent),
+            "o fim do diagnóstico não ficou com uma opção só, de uma palavra");
+          var voltarInicio=q('#view-resultado [data-ir="treinar"]');
+          afirmar(voltarInicio,
+            "o resultado do diagnóstico não tem caminho para a inicial");
+          voltarInicio.click();
+          await esperarAte(function(){
+            return telaAtiva()==="treinar"?true:null;
+          },6000,"depois do diagnóstico não caiu na tela inicial",minha);
           afirmar(!q("#onbFundo.aberto"),
-            "a entrada abriu perguntas em vez do plano pronto");
-          afirmar(telaAtiva()==="treinar",
-            "a entrada não caiu na tela inicial (tela ativa: "+
-            telaAtiva()+")");
+            "depois do diagnóstico as perguntas voltaram");
           var card=await esperarAte(function(){
             var c=q("#view-treinar .prop-acao");
             return c&&c.getClientRects().length?c:null;
@@ -45417,6 +47196,13 @@
               "o card principal não é o plano de hoje "+
               "acionável; na tela está: "+
               textoCard.slice(0,120));
+            /* Artigo 5º é de Direito Constitucional: nunca
+               grudado numa lista de matérias com "+". */
+            afirmar(!/Artigo 5º/.test(textoCard)||
+              (/Direito Constitucional/.test(textoCard)&&
+               !/de [^.]*\+[^.]*Artigo 5º/.test(textoCard)),
+              "o plano de hoje misturou as matérias com o "+
+              "Artigo 5º: "+textoCard.slice(0,220));
           }
           afirmar(q('[data-acao="inicial-so-questoes"]'),
             "o caminho Só questões sumiu da tela inicial");
@@ -45466,13 +47252,52 @@
             "a meta inicial não nasceu em 20 questões por "+
             "dia (veio "+dados.metaDia+")");
           afirmar(dados.descoberta&&
-            dados.descoberta.diagnosticoFeito===false,
-            "o diagnóstico da primeira sessão não ficou pendente para quem acabou de entrar");
-          afirmarSemErroNovo(ctx.errosAte,"na entrada quase zero");
+            dados.descoberta.diagnosticoFeito===true&&
+            Object.keys(dados.descoberta.nivel||{}).length>=3,
+            "o diagnóstico não mediu o nível por matéria");
+          afirmar(dados.onboarding.feito&&
+            !dados.onboarding.inicioPendente&&
+            dados.grade.planoProva&&
+            dados.grade.planoProva.fases.length>=3&&
+            dados.stats.total.respondidas===10,
+            "a grade até a prova não fechou depois do diagnóstico");
+          afirmar(q("#view-treinar .plano-prova")&&
+            /sua grade até a prova/i.test(q(".plano-prova").textContent)&&
+            /fase de agora/i.test(q(".plano-prova").textContent)&&
+            /foco aqui é questão de prova/i.test(
+              q(".plano-prova").textContent)&&
+            /teoria ainda está crescendo/i.test(
+              q(".plano-prova").textContent),
+            "o resumo da grade até a prova não apareceu na inicial");
+          var corpoGrade=q("#view-treinar .plano-prova-corpo");
+          var setaGrade=q('[data-acao="alternar-grade-inicial"]');
+          afirmar(corpoGrade&&corpoGrade.hidden&&setaGrade&&
+            setaGrade.getAttribute("aria-expanded")==="false",
+            "o card da grade não nasceu recolhido na inicial");
+          afirmar(q("#view-treinar .plano-prova").textContent
+              .trim().length<900,
+            "o card da grade voltou a despejar texto enorme");
+          setaGrade.click();await esperar(300,minha);
+          afirmar(!q("#view-treinar .plano-prova-corpo").hidden&&
+            q('[data-acao="ocultar-grade-inicial"]')&&
+            q('#view-treinar .plano-prova [data-acao="mudar-grade"]'),
+            "a setinha não abriu o resumo com Mudar minha grade e Ocultar");
+          q('[data-acao="alternar-grade-inicial"]').click();
+          await esperar(300,minha);
+          afirmar(q("#view-treinar .plano-prova-corpo").hidden,
+            "a setinha não recolheu o card da grade de novo");
+          q('[data-acao="alternar-grade-inicial"]').click();
+          await esperar(300,minha);
+          q('[data-acao="ocultar-grade-inicial"]').click();
+          await esperar(400,minha);
+          afirmar(!q("#view-treinar .plano-prova"),
+            "ocultar não tirou o card da grade da inicial");
+          afirmar(/guardada em progresso/i.test(
+              q("#aviso").textContent),
+            "o Kitsu não avisou que a grade fica guardada em Progresso");
+          afirmarSemErroNovo(ctx.errosAte,"no diagnóstico e na grade");
           ctx.errosAte=erros().length;
-          return folga?
-            "Sem nenhuma pergunta, em dia de folga do plano: tela inicial com o card da folga acionável, Só questões e Filtrar questões, grade automática de duas matérias por dia repetindo toda semana e meta de 20, tudo salvo.":
-            "Sem nenhuma pergunta: tela inicial com plano de hoje acionável, Só questões e Filtrar questões, grade automática de duas matérias por dia repetindo toda semana e meta de 20, tudo salvo.";
+          return "Diagnóstico de 10 questões reais concluído com retomada no meio (fechou faltando 7 e não perdeu resposta), fim com uma opção só (Continuar), nível por matéria medido, grade até a prova recalculada e plano de hoje pronto. O card da grade nasceu recolhido e curto na inicial, abriu e recolheu na setinha, ocultou com o Kitsu avisando que ela fica guardada em Progresso. "+detalheGrade;
         },
         /* 4. Tutorial cabendo na tela e concluindo */
         async function(ctx,minha){
@@ -45780,6 +47605,21 @@
                 "o simulado real não mostrou as 116 questões da prova de 2022");
             }
             if(abas[i][0]==="progresso"){
+              var gradeProgresso=q("#view-progresso .plano-prova");
+              afirmar(gradeProgresso&&
+                /sua grade até a prova/i.test(gradeProgresso.textContent)&&
+                !gradeProgresso.querySelector(".plano-prova-corpo").hidden&&
+                gradeProgresso.querySelector('[data-acao="mudar-grade"]')&&
+                gradeProgresso.textContent.trim().length<900,
+                "a grade resumida não ficou guardada e aberta em Progresso");
+              afirmar(/\d+ de [a-zç]+ de \d{4} a \d+ de [a-zç]+ de \d{4}/i
+                  .test(gradeProgresso.textContent)&&
+                !/a partir de\s*\./i.test(gradeProgresso.textContent)&&
+                !/de \d{4} a\s*(?=[A-ZÀ-Ú]|Foco)/.test(
+                  gradeProgresso.textContent.replace(/\s+/g," ")),
+                "a grade em Progresso ficou com data cortada: "+
+                gradeProgresso.textContent.replace(/\s+/g," ")
+                  .slice(0,220));
               var quadradoCal=q('[data-progresso-secao="calendario"]');
               afirmar(quadradoCal,
                 "não achei o quadrado Calendário no Progresso");
@@ -45820,6 +47660,9 @@
         async function(ctx,minha){
           clicarNav("treinar");
           await esperar(350,minha);
+          var antesResponder=estadoTeste();
+          var respondidasAntes=antesResponder&&
+            antesResponder.stats.total.respondidas||0;
           var porta=q('[data-acao="inicial-so-questoes"]');
           afirmar(porta,"não achei o caminho Só questões na tela inicial");
           porta.click();
@@ -45842,7 +47685,8 @@
           var dados=await esperarAte(function(){
             var d=estadoTeste();
             return d&&d.stats&&d.stats.total&&
-              d.stats.total.respondidas>=1&&d.respondidasHoje>=1?d:null;
+              d.stats.total.respondidas>respondidasAntes&&
+              d.respondidasHoje>=1?d:null;
           },8000,"respondeu, mas o progresso de teste não registrou a resposta",minha);
           ctx.progresso={
             respondidas:dados.stats.total.respondidas,
@@ -45868,6 +47712,8 @@
           await esperar(600,minha);
           afirmar(!q("#loginTela.aberta"),
             "depois de recarregar, caiu no login de novo mesmo já tendo entrado");
+          afirmar(!q("#onbFundo.aberto"),
+            "conta existente repetiu as perguntas iniciais ao recarregar");
           var boasVindas=q('[data-acao="bv-explorar"]');
           if(boasVindas&&q("#boasVindasFundo.aberto")){
             boasVindas.click();await esperar(300,minha);}
@@ -45878,6 +47724,10 @@
           afirmar(dados.grade&&dados.grade.modo==="duas"&&
             dados.grade.duracao==="sempre",
             "a grade automática sumiu ao recarregar");
+          afirmar(dados.onboarding&&
+            dados.onboarding.gradeOcultaInicial===true&&
+            !q("#view-treinar .plano-prova"),
+            "o card da grade voltou para a inicial ao recarregar");
           afirmar(dados.stats.total.respondidas===ctx.progresso.respondidas&&
             dados.respondidasHoje===ctx.progresso.hoje&&
             dados.pontos===ctx.progresso.pontos,
@@ -45888,7 +47738,7 @@
             dados.respondidasHoje+", "+dados.pontos);
           afirmarSemErroNovo(ctx.errosAte,"depois de fechar e abrir de novo");
           ctx.errosAte=erros().length;
-          return "Fechou a conta de teste, zerou a tela e abriu de novo só pelo guardado em memória (mesmo caminho de salvar e ler de um recarregamento, sem sair desta página), entrou direto sem login e o progresso continuou igual: "+
+          return "Fechou a conta de teste, zerou a tela e abriu de novo só pelo guardado em memória (mesmo caminho de salvar e ler de um recarregamento, sem sair desta página), entrou direto na conta de teste já logada e o progresso continuou igual: "+
             ctx.progresso.respondidas+" respondida(s), "+
             ctx.progresso.hoje+" hoje, "+ctx.progresso.pontos+" pontos.";
         },
@@ -45990,18 +47840,33 @@
             "o título da aba no modo usuário não ficou limpo");
           afirmar(q("#loginTela.aberta"),
             "usuário novo no modo usuário não caiu no login");
-          /* Etapa 5: login do amigo limpo, com login real
-             (Google ou link no e-mail) e Começar agora local
-             separado. Bastidor continua proibido: nada de
-             demonstração, Premium ou nome interno. */
+          /* Conta obrigatória no modo amigo: Google, e-mail e
+             Criar conta pelos mesmos métodos reais. Sem Começar
+             agora, pular, estudar sem conta, demonstração do
+             Joaquim, Premium ou bastidor. */
           var textoLogin=q("#loginTela").textContent;
           afirmar(!/demonstra|premium|aureon/i.test(textoLogin),
             "o login do modo amigo vazou bastidor");
           afirmar(q('#loginTela [data-login="entrar"]')&&
-            q('#loginTela [data-login="email"]'),
-            "o login real do amigo (Google e e-mail) sumiu");
-          afirmar(/começar agora/i.test(textoLogin),
-            "o login do modo amigo ficou sem o botão de entrar");
+            q('#loginTela [data-login="email"]')&&
+            q('#loginTela [data-login="montar"]'),
+            "o login do amigo ficou sem Google, e-mail ou Criar conta");
+          afirmar(/continuar com google/i.test(textoLogin)&&
+            /continuar com e-mail, sem senha/i.test(textoLogin)&&
+            /criar conta/i.test(textoLogin),
+            "os três botões do login do amigo não estão claros");
+          afirmar(!q('#loginTela [data-login="pular"]')&&
+            !q('#loginTela [data-login="demonstracao"]')&&
+            !q('#loginTela [data-login="previa-inicio"]')&&
+            !q("#previaInicioBarra")&&
+            !/começar agora|pular para a tela inicial|estudar sem conta|sou novo|ver perguntas e tutorial/i
+              .test(textoLogin),
+            "o login do amigo ainda oferece entrar sem conta ou a prévia do Joaquim");
+          afirmar(!doc().activeElement||
+            doc().activeElement.tagName!=="BUTTON",
+            "o login do amigo nasceu com botão focado");
+          afirmar(!q("#loginTela button:focus-visible"),
+            "o login do amigo nasceu com anel de foco visível");
           ctx.larguraLogin=rolagemLateral();
           afirmar(!q('#loginTela [data-acao="rodar-testes-automaticos"]'),
             "o botão de testes automáticos vazou para o modo usuário");
@@ -46018,12 +47883,68 @@
           afirmar(!document.body.classList
               .contains("editor-visual-ativo"),
             "o editor visual abriu no modo usuário");
-          var pular=q('[data-login="pular"]');
-          afirmar(pular,"não achei o caminho de entrada no login do modo usuário");
-          pular.click();
+          var criarConta=q('[data-login="montar"]');
+          afirmar(criarConta,"não achei Criar conta no login do modo usuário");
+          criarConta.click();
           await esperarAte(function(){
-            return telaAtiva()==="treinar"&&!q("#loginTela.aberta");
-          },6000,"no modo usuário, não deu para entrar para a tela inicial",minha);
+            return /criar sua conta/i.test(
+              q("#loginTela").textContent)?true:null;
+          },6000,"Criar conta não abriu no modo usuário",minha);
+          var textoCriarAmigo=q("#loginTela").textContent;
+          afirmar(/sem senha nova/i.test(textoCriarAmigo)&&
+            q('#loginTela [data-login="entrar"]')&&
+            q('#loginTela [data-login="email"]')&&
+            !q('#loginTela input[type="password"]'),
+            "Criar conta do amigo não levou aos métodos reais sem senha");
+          afirmar(!doc().activeElement||
+            doc().activeElement.tagName!=="BUTTON",
+            "Criar conta do amigo nasceu com botão focado");
+          afirmar(!q('#loginTela [data-login="previa-inicio"]')&&
+            !/ver perguntas e tutorial/i.test(textoCriarAmigo),
+            "a prévia do Joaquim vazou para o Criar conta do modo usuário");
+          q('[data-login="voltar-entrada"]').click();
+          var googleAmigo=await esperarAte(function(){
+            return q('#loginTela [data-login="montar"]')&&
+              /continuar com google/i.test(
+                q("#loginTela").textContent)&&
+              q('#loginTela [data-login="entrar"]');},6000,
+            "a entrada do amigo não voltou depois de Criar conta",minha);
+          googleAmigo.click();
+          await esperarAte(function(){
+            return !q("#loginTela.aberta")&&
+              q("#onbFundo.aberto [data-inicio-opcao]")?true:null;
+          },8000,"no modo usuário, conta nova não caiu nas perguntas essenciais",minha);
+          await responderPerguntasInicioFiscal(
+            ["horizonte-3","dias:Seg,Ter,Qua,Qui,Sex,Sáb","120","pouco"],minha);
+          await esperarAte(function(){
+            return q('[data-inicio="diagnostico"]')?true:null;
+          },8000,"o Kitsu não apresentou o diagnóstico no modo usuário",minha);
+          q('[data-inicio="diagnostico"]').click();
+          await responderQuestoesFiscal(10,minha);
+          await esperarAte(function(){
+            return telaAtiva()==="resultado"?true:null;
+          },8000,"o diagnóstico do modo usuário não terminou",minha);
+          q('#view-resultado [data-ir="treinar"]').click();
+          await esperarAte(function(){
+            return telaAtiva()==="treinar"&&
+              !q("#onbFundo.aberto")?true:null;
+          },6000,"depois do diagnóstico o amigo não caiu na inicial",minha);
+          var dadosAmigoInicio=estadoTeste();
+          afirmar(dadosAmigoInicio&&
+            dadosAmigoInicio.metaDia===40&&
+            dadosAmigoInicio.onboarding.diasSemana===6&&
+            dadosAmigoInicio.grade.planoProva.metaQuestoes===40,
+            "2h/dia em 6 dias não virou meta de 40 no modo usuário");
+          /* Tutorial guiado depois do plano pronto: pula pelo
+             botão da pessoa antes de navegar. */
+          await esperar(600,minha);
+          var pularTutorialAmigo=q("#tutFundo.aberto .tut-pular");
+          if(pularTutorialAmigo){
+            pularTutorialAmigo.click();
+            await esperarAte(function(){
+              return !q("#tutFundo.aberto")?true:null;
+            },6000,"o tutorial do modo usuário não fechou ao pular",minha);
+          }
           afirmar(qa('#menuInferior [data-nav]').length===5,
             "no modo usuário, a barra de 5 abas não montou");
           var avatar=q("#avatarBtn");
@@ -46080,6 +48001,9 @@
             "as duas opções não são Recomendado e Montar meu plano");
           afirmar(q("#gradeContinuarBtn"),
             "a primeira tela do Ajustar meu plano ficou sem Continuar");
+          afirmar(q('[data-grade-tempo="480"]')&&
+            q('[data-grade-tempo="120"][aria-pressed="true"]'),
+            "o tempo por dia não ficou editável no Ajustar meu plano");
           q('[data-grade-inicio="recomendado"]').click();
           await esperar(250,minha);
           afirmar(q("#onbFundo.aberto")&&
@@ -46095,8 +48019,10 @@
             return d&&d.grade&&d.grade.modo==="duas"&&
               d.grade.origemEscolha==="nao-sei"?d:null;
           },6000,"o plano recomendado não ficou salvo",minha);
-          afirmar(dadosRec.stats.total.respondidas===0,
-            "aplicar o recomendado mexeu no progresso");
+          afirmar(dadosRec.stats.total.respondidas===10&&
+            dadosRec.metaDia===40&&dadosRec.grade.planoProva&&
+            dadosRec.grade.planoProva.metaQuestoes===40,
+            "aplicar o recomendado mexeu no progresso ou não recalculou a grade pelo tempo");
           q('[data-acao="mudar-grade"]').click();
           await esperarAte(function(){
             return qa("#onbCaixa [data-grade-inicio]").length===2;
@@ -46277,7 +48203,7 @@
             "a conta do amigo nasceu com número de exemplo");
           afirmarSemErroNovo(ctx.errosAte,"no modo usuário");
           ctx.errosAte=erros().length;
-          return "Modo amigo limpo (Etapa 3): login real limpo com Google/e-mail e Começar agora local separado, 5 abas, Configurações, Progresso e Perfil sem editor, sem comparar telas, sem botão de testes, sem selo, sem Premium/planos, sem número de exemplo e sem nome de outra pessoa; Ranking cinza com cadeado avisando Em breve. Ajustar meu plano com só Recomendado e Montar meu plano: três jeitos em cards quadrados que se explicam só lendo, matérias menores em grade com nome inteiro, semana desmarcada começando na segunda com Confirmar por dia e volta tocando no dia, sem mapa da semana, duração sem pular a rolagem e rodízio começando vazio até preencher as 4 semanas nesta tela de "+win().innerWidth+"px, numa conta de teste em memória — a conta real do amigo não foi tocada.";
+          return "Modo amigo limpo (Etapa 3): login limpo com Google, e-mail e Criar conta sem senha nova, sem Começar agora/pular/estudar sem conta e sem botão focado ao abrir; conta nova respondeu as perguntas essenciais e o diagnóstico inicial de 10 questões reais (2h/dia, meta 40), 5 abas, Configurações, Progresso e Perfil sem editor, sem comparar telas, sem botão de testes, sem selo, sem Premium/planos, sem número de exemplo e sem nome de outra pessoa; Ranking cinza com cadeado avisando Em breve. Ajustar meu plano com só Recomendado e Montar meu plano: três jeitos em cards quadrados que se explicam só lendo, matérias menores em grade com nome inteiro, semana desmarcada começando na segunda com Confirmar por dia e volta tocando no dia, sem mapa da semana, duração sem pular a rolagem e rodízio começando vazio até preencher as 4 semanas nesta tela de "+win().innerWidth+"px, numa conta de teste em memória — a conta real do amigo não foi tocada.";
         },
         /* 11. Sem rolagem lateral nesta tela */
         async function(ctx,minha){
