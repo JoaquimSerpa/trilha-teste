@@ -10831,9 +10831,22 @@ function botaoTreino15(itens){
   "Treinar 15 minutos nos meus dados":
   "Treinar 15 minutos · "+qtd+(qtd===1?" questão nova":" questões novas");
  btn.addEventListener("click",function(){
-  if(demonstracaoAtiva)definirDemonstracao(false);
-  comecar(indices.slice(0,10),null,
-   {tipo:"treino15",materia:alvo.materia,conteudo:alvo.conteudo});
+  // Na demonstracao o botao nunca nasce morto: desliga a
+  // demonstracao e treina nos dados reais, recalculando o
+  // conteudo pelo historico real (nunca grava dado ficticio).
+  var alvoReal=alvo,indicesReais=indices;
+  if(demonstracaoAtiva){
+   definirDemonstracao(false);
+   alvoReal=null;indicesReais=[];
+   dadosAtaqueRaioX().forEach(function(g){
+    if(alvoReal)return;
+    var lista=indicesNovasDoConteudo(g);
+    if(lista.length){alvoReal=g;indicesReais=lista}
+   });
+   if(!alvoReal){mostrarToast("Sem questões novas para treinar nesta fatia","info");return}
+  }
+  comecar(indicesReais.slice(0,10),null,
+   {tipo:"treino15",materia:alvoReal.materia,conteudo:alvoReal.conteudo});
  });
  caixa.appendChild(btn);
  var nota=document.createElement("p");
