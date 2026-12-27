@@ -13,7 +13,7 @@
      deste cache: atualizar o aplicativo nao apaga progresso.
    Ao publicar versao nova, trocar o numero da versao abaixo
    limpa as copias antigas na ativacao. */
-var VERSAO = "trilha-teste-v2";
+var VERSAO = "trilha-teste-v3";
 var COPIA = VERSAO + "-copia";
 var GUARDAR = ["./", "./manifest.webmanifest",
   "./icone-app.svg", "./icone-app-maskable.svg"];

@@ -10799,6 +10799,50 @@ function dadosAtaqueRaioX(){
  });
  return lista.slice(0,3);
 }
+
+// ----- Treino de ponto fraco de 15 minutos (27/12/2026) -----
+// Um toque monta sessao curta so com questoes novas reais do
+// conteudo que mais erro (primeiro do ataque com questao nova).
+// Nao atrasa o plano, nao cria divida e erro cai no Caderno
+// pelo registro de sempre. Sem aba nova nem porta na inicial.
+function indicesNovasDoConteudo(g){
+ var indices=[];
+ QUESTOES.forEach(function(q,i){
+  if(q.materiaEdital===g.materia&&q.conteudoEdital===g.conteudo&&
+     estado.respondidas.indexOf(i)===-1)indices.push(i)});
+ return indices;
+}
+function botaoTreino15(itens){
+ var alvo=null,indices=[];
+ (itens||[]).forEach(function(g){
+  if(alvo)return;
+  var lista=indicesNovasDoConteudo(g);
+  if(lista.length){alvo=g;indices=lista}
+ });
+ var caixa=document.createElement("div");
+ var btn=document.createElement("button");btn.className="comecar-treino";
+ if(!alvo){
+  btn.textContent="Sem questões novas para treinar nesta fatia";
+  btn.disabled=true;caixa.appendChild(btn);return caixa;
+ }
+ var qtd=Math.min(10,indices.length);
+ btn.type="button";
+ btn.textContent=renderizandoDemonstracao?
+  "Treinar 15 minutos nos meus dados":
+  "Treinar 15 minutos · "+qtd+(qtd===1?" questão nova":" questões novas");
+ btn.addEventListener("click",function(){
+  if(demonstracaoAtiva)definirDemonstracao(false);
+  comecar(indices.slice(0,10),null,
+   {tipo:"treino15",materia:alvo.materia,conteudo:alvo.conteudo});
+ });
+ caixa.appendChild(btn);
+ var nota=document.createElement("p");
+ nota.textContent="Treino curto de "+alvo.conteudo+" ("+alvo.materia+"), "+
+  "o conteúdo que mais merece atenção agora. Não atrasa seu plano, "+
+  "não cria dívida e erro cai no Caderno de erros.";
+ caixa.appendChild(nota);
+ return caixa;
+}
 function cardAtaqueRaioX(){
  var itens=dadosAtaqueRaioX();
  var card=cardRaioX();card.classList.add("rx-ataque");
@@ -10814,15 +10858,21 @@ function cardAtaqueRaioX(){
   li.textContent=g.conteudo+" — "+g.materia+". "+g.motivo;ul.appendChild(li);});
  card.appendChild(ul);
  var btn=document.createElement("button");btn.className="comecar-treino";
- btn.textContent=renderizandoDemonstracao?"Aplicar no meu plano (demonstração não grava)":"Aplicar no meu plano";
- btn.disabled=!!renderizandoDemonstracao;
+ btn.type="button";
+ btn.textContent=renderizandoDemonstracao?"Aplicar nos meus dados":"Aplicar no meu plano";
  btn.addEventListener("click",function(){
-  if(renderizandoDemonstracao)return;
+  // Na demonstracao o botao nunca nasce morto: ele desliga a
+  // demonstracao e aplica nos dados reais, recalculando os
+  // conteudos pelo historico real (nunca grava dado ficticio).
+  var itensReais=itens;
+  if(demonstracaoAtiva){definirDemonstracao(false);itensReais=dadosAtaqueRaioX()}
   if(!estado.plano){abrirEntrada(false);return}
-  estado.plano.ataque=limparAtaquePlano({aplicadoEm:new Date().toISOString(),itens:itens});
+  estado.plano.ataque=limparAtaquePlano({aplicadoEm:new Date().toISOString(),itens:itensReais});
   salvar();mostrarToast("Plano de Ataque aplicado sem atrasar seu plano");ir("plano");
  });
- card.appendChild(btn);return card;
+ card.appendChild(btn);
+ card.appendChild(botaoTreino15(itens));
+ return card;
 }
 function cardAtaqueNoPlano(){
  if(!estado.plano||!estado.plano.ataque)return null;
@@ -10843,7 +10893,9 @@ function cardAtaqueNoPlano(){
  btn.textContent=indices.length?"Resolver questões do ataque":"Sem questões novas do ataque nesta fatia";
  btn.disabled=!indices.length;
  btn.addEventListener("click",function(){comecar(indices.slice(0,15),null,{tipo:"ataque"})});
- card.appendChild(btn);return card;
+ card.appendChild(btn);
+ card.appendChild(botaoTreino15(a.itens));
+ return card;
 }
 function montarRaioX(){
   atualizarBotaoSimulacaoPremium();
